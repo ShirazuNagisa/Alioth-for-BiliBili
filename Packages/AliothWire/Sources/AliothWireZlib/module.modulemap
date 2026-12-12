@@ -1,0 +1,1 @@
+module AliothWireZlib [system] { header "zlibshim.h" link "z" export * }
