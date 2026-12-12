@@ -1,0 +1,8 @@
+build/
+DerivedData/
+.swiftpm/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+Packages/MediaKit/Vendor/
+.DS_Store
+*.log

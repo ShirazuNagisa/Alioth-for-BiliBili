@@ -1,0 +1,79 @@
+name: Alioth
+options:
+  bundleIdPrefix: com.alioth
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  AliothWire:
+    path: Packages/AliothWire
+  AliothArchive:
+    path: Packages/AliothArchive
+  ColorKit:
+    path: Packages/ColorKit
+  AliothMediaKit:
+    path: Packages/MediaKit
+targets:
+  Alioth:
+    type: application
+    platform: iOS
+    resources:
+      - path: App/Alioth/Resources
+    sources:
+      - path: App/Alioth
+      - path: Packages/AliothBiliCore/Sources/AliothBiliCore/Core
+      - path: Packages/AliothBiliCore/Sources/AliothBiliCore/Media
+    dependencies:
+      - package: AliothWire
+        product: AliothWire
+      - package: AliothArchive
+        product: AliothArchive
+      - package: ColorKit
+        product: MaterialColorUtilities
+      - package: AliothMediaKit
+        product: CMPV
+      - package: AliothMediaKit
+        product: CLiveRemux
+    info:
+      path: App/Alioth/Info.plist
+      properties:
+        CADisableMinimumFrameDurationOnPhone: true
+        CFBundleDisplayName: Alioth
+        CFBundleName: Alioth
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UIBackgroundModes:
+          - audio
+        NSLocalNetworkUsageDescription: 用于发现并连接同一局域网内的电视投屏设备
+        NSBonjourServices:
+          - _upnp._tcp
+          - _ssdp._udp
+        NSPhotoLibraryUsageDescription: 用于选择头像、动态图片和评论图片
+        NSCameraUsageDescription: 用于扫描登录二维码和拍摄图片
+        NSMicrophoneUsageDescription: 用于语音消息与投稿配音
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alioth.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        ONLY_ACTIVE_ARCH: YES
+schemes:
+  Alioth:
+    build:
+      targets:
+        Alioth: all
+    run:
+      config: Debug
+    archive:
+      config: Release
