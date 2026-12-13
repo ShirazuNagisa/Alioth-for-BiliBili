@@ -1,0 +1,545 @@
+{
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "UP 主空间": {
+      "comment": "占位页标题：UP 主空间（Route.creator）",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Creator Space"
+          }
+        }
+      }
+    },
+    "不感兴趣": {
+      "comment": "卡片长按菜单",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Not Interested"
+          }
+        }
+      }
+    },
+    "二维码已过期": {
+      "comment": "扫码状态",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "QR code expired"
+          }
+        }
+      }
+    },
+    "二维码链接无效": {
+      "comment": "二维码生成失败提示",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Invalid QR code link"
+          }
+        }
+      }
+    },
+    "使用哔哩哔哩手机客户端扫描二维码。": {
+      "comment": "登录页说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scan the QR code with the Bilibili mobile app."
+          }
+        }
+      }
+    },
+    "信息流": {
+      "comment": "首页分段控件的无障碍标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Feed"
+          }
+        }
+      }
+    },
+    "关于": {
+      "comment": "账号面板占位行",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "关闭": {
+      "comment": "账号面板关闭按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "分享": {
+      "comment": "卡片长按菜单",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "分区": {
+      "comment": "根标签标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Categories"
+          }
+        }
+      }
+    },
+    "动态": {
+      "comment": "根标签标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Activity"
+          }
+        }
+      }
+    },
+    "即将推出": {
+      "comment": "账号面板占位行内容",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Coming soon"
+          }
+        }
+      }
+    },
+    "取消": {
+      "comment": "取消按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "头像": {
+      "comment": "账号面板头像无障碍标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Profile picture"
+          }
+        }
+      }
+    },
+    "好": {
+      "comment": "弹窗确认按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "媒体库": {
+      "comment": "根标签标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Library"
+          }
+        }
+      }
+    },
+    "已扫码，请在手机上确认": {
+      "comment": "扫码状态",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scanned. Confirm on your phone."
+          }
+        }
+      }
+    },
+    "扫码登录": {
+      "comment": "登录页标题与主按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign In with QR Code"
+          }
+        }
+      }
+    },
+    "推荐": {
+      "comment": "首页分段控件",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recommended"
+          }
+        }
+      }
+    },
+    "搜索": {
+      "comment": "根标签标题（独立搜索标签）",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "无法加载内容": {
+      "comment": "首页首屏失败标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unable to Load"
+          }
+        }
+      }
+    },
+    "无法完成操作": {
+      "comment": "动作失败弹窗标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unable to Complete"
+          }
+        }
+      }
+    },
+    "暂无内容": {
+      "comment": "首页空态",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No Content"
+          }
+        }
+      }
+    },
+    "暂时无法标记为不感兴趣": {
+      "comment": "负反馈失败提示",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Can't mark as not interested right now"
+          }
+        }
+      }
+    },
+    "未登录": {
+      "comment": "账号面板游客态标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Not Signed In"
+          }
+        }
+      }
+    },
+    "没有更多了": {
+      "comment": "列表底部",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No More Content"
+          }
+        }
+      }
+    },
+    "热门": {
+      "comment": "首页分段控件",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Popular"
+          }
+        }
+      }
+    },
+    "登录": {
+      "comment": "登录入口按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign In"
+          }
+        }
+      }
+    },
+    "登录二维码": {
+      "comment": "二维码的无障碍标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign-in QR code"
+          }
+        }
+      }
+    },
+    "登录后可以查看动态与媒体库。": {
+      "comment": "账号面板游客态说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign in to see activity and your library."
+          }
+        }
+      }
+    },
+    "登录后查看动态": {
+      "comment": "动态页未登录标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign In to See Activity"
+          }
+        }
+      }
+    },
+    "登录后查看媒体库": {
+      "comment": "媒体库页未登录标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign In to See Your Library"
+          }
+        }
+      }
+    },
+    "登录失败": {
+      "comment": "登录失败提示",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign-in failed"
+          }
+        }
+      }
+    },
+    "登录账号后可以查看动态。": {
+      "comment": "动态页未登录说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign in to see activity."
+          }
+        }
+      }
+    },
+    "登录账号后可以查看媒体库。": {
+      "comment": "媒体库页未登录说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign in to see your library."
+          }
+        }
+      }
+    },
+    "稍后再看": {
+      "comment": "卡片长按菜单",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Watch Later"
+          }
+        }
+      }
+    },
+    "等待扫码": {
+      "comment": "扫码状态",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Waiting for scan"
+          }
+        }
+      }
+    },
+    "视频详情": {
+      "comment": "占位页标题：视频详情（Route.video）",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Video Details"
+          }
+        }
+      }
+    },
+    "视频详情页将在后续阶段完成": {
+      "comment": "占位页说明：视频详情",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The video detail page will be completed in a later stage."
+          }
+        }
+      }
+    },
+    "设置": {
+      "comment": "账号面板占位行",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "该模块将在后续阶段完成": {
+      "comment": "占位页说明：根标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "This module will be completed in a later stage."
+          }
+        }
+      }
+    },
+    "该页面将在后续阶段完成": {
+      "comment": "占位页说明：路由目的地",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "This page will be completed in a later stage."
+          }
+        }
+      }
+    },
+    "请先登录": {
+      "comment": "未登录时动作失败提示",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Please sign in first"
+          }
+        }
+      }
+    },
+    "账号": {
+      "comment": "导航栏账号入口的无障碍标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "退出后需要重新登录。": {
+      "comment": "退出确认弹窗说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "You'll need to sign in again."
+          }
+        }
+      }
+    },
+    "退出登录": {
+      "comment": "退出登录按钮与确认弹窗",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign Out"
+          }
+        }
+      }
+    },
+    "重新获取": {
+      "comment": "二维码过期后的按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Get a New Code"
+          }
+        }
+      }
+    },
+    "重试": {
+      "comment": "重试按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retry"
+          }
+        }
+      }
+    },
+    "首页": {
+      "comment": "根标签标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Home"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

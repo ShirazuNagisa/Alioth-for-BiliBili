@@ -24,7 +24,7 @@ struct RootTabView: View {
 
       Tab("动态", systemImage: "bolt.heart", value: RootTab.dynamics) {
         TabStack(path: $dynamicsPath) {
-          PlaceholderTabView(title: "动态", systemImage: "bolt.heart")
+          DynamicsView()
         }
       }
 
@@ -36,7 +36,7 @@ struct RootTabView: View {
 
       Tab("媒体库", systemImage: "rectangle.stack", value: RootTab.library) {
         TabStack(path: $libraryPath) {
-          PlaceholderTabView(title: "媒体库", systemImage: "rectangle.stack")
+          LibraryView()
         }
       }
 
@@ -74,4 +74,6 @@ private struct TabStack<Content: View>: View {
 
 #Preview {
   RootTabView()
+    .environment(\.accountModel, AccountModel.preview(.guest))
+    .previewArtworkLoader()
 }
