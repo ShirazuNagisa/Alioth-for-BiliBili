@@ -9,6 +9,7 @@ struct DynamicsView: View {
   var body: some View {
     content
       .navigationTitle("动态")
+      .toolbarTitleDisplayMode(.inlineLarge)
       .accountToolbar()
       .sheet(isPresented: $showsLogin) {
         NavigationStack { LoginView() }

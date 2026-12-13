@@ -9,6 +9,7 @@ struct LibraryView: View {
   var body: some View {
     content
       .navigationTitle("媒体库")
+      .toolbarTitleDisplayMode(.inlineLarge)
       .accountToolbar()
       .sheet(isPresented: $showsLogin) {
         NavigationStack { LoginView() }

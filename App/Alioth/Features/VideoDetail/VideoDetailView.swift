@@ -15,10 +15,11 @@ struct VideoDetailView: View {
   let cid: Int64?
 
   @Environment(\.accountModel) private var account
+  @Environment(\.playbackSession) private var playbackSession
+  @Environment(\.playerExpansion) private var playerExpansion
   @State private var model: VideoDetailViewModel
-  /// 适配器只在页面真正出现时建一次（`onAppear`）。
-  /// 不能在 `init` 里建：视图重绘会反复执行 `init`，而 `PlayerModel` 没有 deinit 清理。
-  @State private var playback: PlaybackServiceHolder?
+  /// `#Preview` 没有 App 注入的会话时，用 mock 播放服务兜底。
+  @State private var previewSession: PlaybackSession?
   @State private var comments: CommentsModel?
   @State private var tab: Tab = .intro
   @State private var showsLogin = false
@@ -33,7 +34,7 @@ struct VideoDetailView: View {
     _model = State(
       initialValue: VideoDetailViewModel(
         bvid: bvid, cid: cid, service: VideoDetailServiceAdapter()))
-    _playback = State(initialValue: nil)
+    _previewSession = State(initialValue: nil)
   }
 
   /// `#Preview` / 注入用：不碰内核。
@@ -46,7 +47,7 @@ struct VideoDetailView: View {
     self.commentService = commentService
     _model = State(
       initialValue: VideoDetailViewModel(bvid: bvid, cid: cid, service: detailService))
-    _playback = State(initialValue: PlaybackServiceHolder(playbackService))
+    _previewSession = State(initialValue: PlaybackSession(service: playbackService))
   }
 
   // MARK: - 页面
@@ -60,11 +61,7 @@ struct VideoDetailView: View {
       }
     }
     .navigationBarTitleDisplayMode(.inline)
-    .onAppear {
-      if playback == nil {
-        playback = PlaybackServiceHolder(PlaybackServiceAdapter())
-      }
-    }
+    .toolbar(.visible, for: .navigationBar)
     .task {
       await model.load()
       await prepareCommentsIfNeeded()
@@ -107,11 +104,16 @@ struct VideoDetailView: View {
 
   // MARK: - 播放器（吸顶）
 
-  @ViewBuilder private var playerArea: some View {
-    if let detail = model.detail, let page = model.currentPage, let playback {
+  private var playerArea: some View {
+    playerContent
+      .modifier(PlayerExpansionModifier(expansion: playerExpansion))
+  }
+
+  @ViewBuilder private var playerContent: some View {
+    if let detail = model.detail, let page = model.currentPage, let session = playbackSession ?? previewSession {
       VideoPlayerView(
         request: request(detail: detail, page: page),
-        service: playback.service)
+        session: session)
     } else if model.detail != nil, model.currentPage == nil {
       Color.black
         .overlay {
@@ -178,6 +180,7 @@ struct VideoDetailView: View {
       .padding(.vertical, Spacing.l)
     }
     .scrollDismissesKeyboard(.interactively)
+    .opacity(Double(playerExpansion?.progress ?? 1))
     .refreshable { await model.refresh() }
   }
 
@@ -321,14 +324,5 @@ struct VideoDetailView: View {
   /// 多 P 时把分 P 名拼进锁屏标题，单 P 保持原题。
   private func playerTitle(detail: VideoDetailModel, page: VideoPageModel) -> String {
     detail.pages.count > 1 ? "\(detail.title) · \(page.title)" : detail.title
-  }
-}
-
-/// `@State` 需要引用类型来决定生命周期：适配器只建一次，重绘不重建 `PlayerModel`。
-private final class PlaybackServiceHolder {
-  let service: any PlaybackService
-
-  init(_ service: any PlaybackService) {
-    self.service = service
   }
 }

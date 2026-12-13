@@ -9,6 +9,8 @@ public struct AvatarView: View {
   public enum Size: Sendable, Hashable {
     case small
     case medium
+    /// 根页面标题栏的头像（Apple Music 式，约 36pt）。
+    case header
     case large
   }
 
@@ -18,6 +20,7 @@ public struct AvatarView: View {
 
   @ScaledMetric(relativeTo: .footnote) private var smallDiameter: CGFloat = Sizing.avatarSmall
   @ScaledMetric(relativeTo: .footnote) private var mediumDiameter: CGFloat = Sizing.avatarMedium
+  @ScaledMetric(relativeTo: .headline) private var headerDiameter: CGFloat = Sizing.avatarHeader
   @ScaledMetric(relativeTo: .footnote) private var largeDiameter: CGFloat = Sizing.avatarLarge
 
   public init(url: URL?, size: Size = .medium, accessibilityLabel: String? = nil) {
@@ -30,6 +33,7 @@ public struct AvatarView: View {
     switch size {
     case .small: smallDiameter
     case .medium: mediumDiameter
+    case .header: headerDiameter
     case .large: largeDiameter
     }
   }

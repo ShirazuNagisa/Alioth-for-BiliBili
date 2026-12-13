@@ -34,8 +34,12 @@ struct PlayerHUD: Equatable {
 @MainActor
 @Observable
 final class VideoPlayerViewModel {
-  /// 承载面要用同一个服务实例创建宿主（内联与全屏各一个，靠 slot 交接 drawable）。
+  /// App 级播放会话：画面可以换宿主，播放器本身不随页面销毁。
+  let session: PlaybackSession
+  /// 承载面要用同一个服务实例创建宿主（内联、全屏、mini player 靠 slot 交接 drawable）。
   let service: any PlaybackService
+  /// 弹幕设置（`dm.*` / `video.danmaku.enabled`）。整场播放共享一份，设置页与叠加层都读写它。
+  let danmakuPreferences = DanmakuPreferences()
 
   private(set) var state = PlaybackState()
   /// 当前播放请求，错误态的「重试」用它重放。
@@ -49,12 +53,16 @@ final class VideoPlayerViewModel {
   private(set) var fullscreenFromRotation = false
   /// 长按两倍速中。
   private(set) var isBoosting = false
-  /// 弹幕开关。阶段 3 接入弹幕渲染，本阶段只保留控件位。
-  var danmakuEnabled = true
+  /// 弹幕开关。背后是 `video.danmaku.enabled`：关闭时叠加层隐藏，内核也会停止拉取分段。
+  var danmakuEnabled: Bool {
+    get { danmakuPreferences.isEnabled }
+    set { danmakuPreferences.isEnabled = newValue }
+  }
+  /// 弹幕设置 / 发送面板的呈现状态。放在模型上，控制层自动隐藏时不会把 sheet 一起收掉。
+  var showsDanmakuSettings = false
+  var showsDanmakuComposer = false
   /// 手势 HUD。
   private(set) var hud: PlayerHUD?
-  /// 占位动作的提示（弹幕设置等）。
-  var placeholderNotice: String?
   /// 控制层自动隐藏的计时。
   private var hideTask: Task<Void, Never>?
   private var observing: Task<Void, Never>?
@@ -65,39 +73,43 @@ final class VideoPlayerViewModel {
   private var levelTracker: PlayerSlide.LevelTracker?
   private var levelDetents: SlideDetents?
 
-  init(service: any PlaybackService) {
-    self.service = service
+  init(session: PlaybackSession) {
+    self.session = session
+    self.service = session.service
   }
 
   // MARK: - 生命周期
 
   /// 加载并开始消费状态流。
   ///
-  /// 全屏模态收起后 SwiftUI 会重新执行 `.task`；同一个请求且已经起播时直接忽略，
-  /// 否则退出全屏会把视频从头再加载一次。
-  func load(_ request: PlaybackRequest) async {
-    if self.request == request, state.isReady { return }
+  /// 会话层的 `load` 负责去重：mini player 点回详情、退出全屏后 `.task` 重跑，
+  /// 同一个请求且已就绪时不会从头再放。
+  func load(_ request: PlaybackRequest, from tab: RootTab?) async {
+    if self.request == request, state.isReady {
+      await session.load(request, from: tab)
+      return
+    }
     self.request = request
     observe()
-    await service.load(request)
+    await session.load(request, from: tab)
     revealControls()
   }
 
   /// 错误态重试：按原请求重新加载。
   func reload() async {
     guard let request else { return }
-    await load(request)
+    observe()
+    await session.reload()
+    revealControls()
   }
 
-  /// 离开播放页：内核没有 `deinit` 清理，必须显式停。
+  /// 页面离开：只停这个宿主的观察与计时，**不 stop 会话**。
+  /// 内核播放页由 `PlaybackSession.stop()` 在用户关闭 mini player 时释放。
   func teardown() {
     hideTask?.cancel()
     hideTask = nil
     observing?.cancel()
     observing = nil
-    service.setScreenAwake(false)
-    service.leavePage()
-    state = PlaybackState()
     scrubbing = nil
     hud = nil
     showsControls = true
@@ -118,7 +130,7 @@ final class VideoPlayerViewModel {
     let wasPlaying = state.isPlaying
     state = next
     guard wasPlaying != next.isPlaying else { return }
-    service.setScreenAwake(next.isPlaying)
+    // 屏幕常亮由 `PlaybackSession` 统一持有，页面退出后仍保持。
     // 起播那一刻控制层还在，重新排一次自动隐藏。
     if next.isPlaying { scheduleHide() }
   }
@@ -151,9 +163,40 @@ final class VideoPlayerViewModel {
 
   func toggleDanmaku() { danmakuEnabled.toggle() }
 
-  /// 阶段 3 的占位动作：保留控件位，点进去先给出明确说明。
-  func requestDanmakuSettings() {
-    placeholderNotice = "弹幕设置将在后续版本接入"
+  /// 打开发送面板；播放不暂停，progress 在真正发送时取当时的播放位置。
+  func presentDanmakuComposer() {
+    showsDanmakuComposer = true
+    revealControls()
+  }
+
+  /// 打开设置面板。
+  func presentDanmakuSettings() {
+    showsDanmakuSettings = true
+    revealControls()
+  }
+
+  /// 弹幕渲染 / 发送所需的只读内核模型；预览与 mock 服务没有它，叠加层自然隐藏。
+  var danmakuModel: PlayerModel? {
+    (service as? PlaybackServiceAdapter)?.danmakuModel
+  }
+
+  /// 发送视频弹幕：未登录先抛「请先登录」；成功后构造 `Bullet` 回填给内核。
+  /// - Parameters 与内核 `BiliAPI.postDanmaku` 对齐（本阶段不暴露 VIP 渐变）。
+  func sendDanmaku(text: String, mode: Int, color: Int, fontSize: Int) async throws {
+    guard let request else { throw ServiceError("播放器尚未就绪") }
+    guard let player = danmakuModel else { throw ServiceError("当前播放器不支持发送弹幕") }
+    guard let identity = try await AccountJar.shared.current(.role(.main)) else {
+      throw ServiceError("请先登录")
+    }
+    let now = player.engine.currentTime().seconds
+    let seconds = now.isFinite && now >= 0 ? now : state.currentTime
+    let dmid = try await BiliAPI.shared.postDanmaku(
+      bvid: request.bvid, cid: request.cid, text: text, time: seconds,
+      mode: mode, color: color, fontSize: fontSize, owner: identity.id)
+    let bullet = Bullet(
+      time: seconds, mode: mode, rgb: color, text: text, fontSize: Double(fontSize),
+      sender: DanmakuStyle.senderHash(identity.id), entryID: dmid)
+    player.didPost(bullet, cid: request.cid)
   }
 
   // MARK: - 控制层
@@ -191,12 +234,14 @@ final class VideoPlayerViewModel {
     guard !isFullscreen else { return }
     isFullscreen = true
     fullscreenFromRotation = fromRotation
+    session.setFullscreen(true)
   }
 
   func exitFullscreen() {
     guard isFullscreen else { return }
     isFullscreen = false
     fullscreenFromRotation = false
+    session.setFullscreen(false)
   }
 
   /// 设备旋转：横屏进全屏；由旋转进的全屏，转回竖屏时退出。

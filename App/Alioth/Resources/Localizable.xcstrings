@@ -78,6 +78,28 @@
         }
       }
     },
+    "不透明度": {
+      "comment": "弹幕设置：叠加层不透明度",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Opacity"
+          }
+        }
+      }
+    },
+    "举报": {
+      "comment": "播放器弹幕详情：举报入口",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Report"
+          }
+        }
+      }
+    },
     "二维码已过期": {
       "comment": "扫码状态",
       "localizations": {
@@ -100,6 +122,17 @@
         }
       }
     },
+    "仅显示白色": {
+      "comment": "弹幕设置：单色显示",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Show in White Only"
+          }
+        }
+      }
+    },
     "使用哔哩哔哩手机客户端扫描二维码。": {
       "comment": "登录页说明",
       "localizations": {
@@ -118,6 +151,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Feed"
+          }
+        }
+      }
+    },
+    "全屏": {
+      "comment": "弹幕显示区域：全屏",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Full"
+          }
+        }
+      }
+    },
+    "全屏字号": {
+      "comment": "弹幕设置：全屏播放字号",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fullscreen Size"
           }
         }
       }
@@ -155,6 +210,28 @@
         }
       }
     },
+    "关闭播放": {
+      "comment": "mini player：关闭并停止",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Stop Playback"
+          }
+        }
+      }
+    },
+    "关闭某一类只会隐藏它，不会影响其它类型。": {
+      "comment": "弹幕设置：类型说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Turning a type off only hides that type."
+          }
+        }
+      }
+    },
     "内容": {
       "comment": "详情页：简介 / 评论分段控件的无障碍标签",
       "localizations": {
@@ -162,6 +239,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Content"
+          }
+        }
+      }
+    },
+    "内联与全屏使用不同字号，互不影响。": {
+      "comment": "弹幕设置：字号说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inline and fullscreen use independent sizes."
+          }
+        }
+      }
+    },
+    "内联字号": {
+      "comment": "弹幕设置：内联播放字号",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inline Size"
           }
         }
       }
@@ -221,6 +320,17 @@
         }
       }
     },
+    "包含关键词的弹幕不会显示，每行一个。": {
+      "comment": "弹幕设置：屏蔽词说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Danmaku containing a keyword stay hidden. One per line."
+          }
+        }
+      }
+    },
     "即将推出": {
       "comment": "账号面板占位行内容",
       "localizations": {
@@ -232,6 +342,17 @@
         }
       }
     },
+    "发弹幕": {
+      "comment": "播放器：发送弹幕入口与页面标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Send Danmaku"
+          }
+        }
+      }
+    },
     "发送": {
       "comment": "发送评论按钮的无障碍标签",
       "localizations": {
@@ -239,6 +360,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Send"
+          }
+        }
+      }
+    },
+    "发送于 %@": {
+      "comment": "发送弹幕：当前播放位置",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sent at %@"
+          }
+        }
+      }
+    },
+    "发送失败": {
+      "comment": "发送弹幕：失败提示标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Failed to Send"
           }
         }
       }
@@ -276,6 +419,17 @@
         }
       }
     },
+    "合并重复弹幕": {
+      "comment": "弹幕设置：合并重复内容",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Merge Duplicates"
+          }
+        }
+      }
+    },
     "回复": {
       "comment": "评论操作与楼中楼标题",
       "localizations": {
@@ -294,6 +448,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Replying to @%@"
+          }
+        }
+      }
+    },
+    "大": {
+      "comment": "发送弹幕：大字号",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Large"
+          }
+        }
+      }
+    },
+    "大半屏": {
+      "comment": "弹幕显示区域：大半屏",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Large"
           }
         }
       }
@@ -331,6 +507,17 @@
         }
       }
     },
+    "字号": {
+      "comment": "发送弹幕：字号选择",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Size"
+          }
+        }
+      }
+    },
     "完成": {
       "comment": "详情页：收藏夹 sheet 的确认按钮",
       "localizations": {
@@ -338,6 +525,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "屏蔽词": {
+      "comment": "弹幕设置：分组标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Blocked Words"
           }
         }
       }
@@ -419,6 +617,116 @@
         }
       }
     },
+    "底部": {
+      "comment": "弹幕模式：底部固定",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bottom"
+          }
+        }
+      }
+    },
+    "底部弹幕": {
+      "comment": "弹幕设置：显示底部固定弹幕",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bottom Danmaku"
+          }
+        }
+      }
+    },
+    "开启后，退出播放页会继续播放并收进底部迷你播放器；关闭后，退出时收回到进入位置并停止播放。": {
+      "comment": "设置页：迷你播放器开关说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "When on, leaving a video keeps playing and collapses into the mini player. When off, the video collapses back to where it was opened and stops playing."
+          }
+        }
+      }
+    },
+    "弹幕开关": {
+      "comment": "播放器：弹幕总开关",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Danmaku"
+          }
+        }
+      }
+    },
+    "弹幕类型": {
+      "comment": "弹幕设置：分组标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Danmaku Types"
+          }
+        }
+      }
+    },
+    "弹幕设置": {
+      "comment": "播放器：弹幕设置入口与页面标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Danmaku Settings"
+          }
+        }
+      }
+    },
+    "快": {
+      "comment": "速度档位：快",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fast"
+          }
+        }
+      }
+    },
+    "恢复默认设置": {
+      "comment": "弹幕设置：重置按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reset to Defaults"
+          }
+        }
+      }
+    },
+    "慢": {
+      "comment": "速度档位：慢",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Slow"
+          }
+        }
+      }
+    },
+    "打开视频详情": {
+      "comment": "mini player：点信息区回详情",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open video details"
+          }
+        }
+      }
+    },
     "扫码登录": {
       "comment": "登录页标题与主按钮",
       "localizations": {
@@ -496,6 +804,17 @@
         }
       }
     },
+    "播放": {
+      "comment": "mini player / 播放器",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Play"
+          }
+        }
+      }
+    },
     "收藏": {
       "comment": "详情页：互动操作栏",
       "localizations": {
@@ -525,6 +844,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Show Less"
+          }
+        }
+      }
+    },
+    "收起播放页": {
+      "comment": "播放详情页：收起按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Collapse"
           }
         }
       }
@@ -591,6 +921,39 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Unable to Complete"
+          }
+        }
+      }
+    },
+    "显示": {
+      "comment": "弹幕设置：分组标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Display"
+          }
+        }
+      }
+    },
+    "显示区域": {
+      "comment": "弹幕设置：滚动区域占比",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Display Area"
+          }
+        }
+      }
+    },
+    "暂停": {
+      "comment": "mini player / 播放器",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pause"
           }
         }
       }
@@ -705,6 +1068,28 @@
         }
       }
     },
+    "标准": {
+      "comment": "弹幕显示区域与字号：标准",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Standard"
+          }
+        }
+      }
+    },
+    "样式": {
+      "comment": "发送弹幕：分组标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Style"
+          }
+        }
+      }
+    },
     "正在加载…": {
       "comment": "详情页：正文加载中提示",
       "localizations": {
@@ -712,6 +1097,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Loading…"
+          }
+        }
+      }
+    },
+    "正在播放：%@": {
+      "comment": "mini player：正在播放的内容",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Now Playing: %@"
+          }
+        }
+      }
+    },
+    "每行一个关键词": {
+      "comment": "弹幕设置：屏蔽词输入占位",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "One keyword per line"
           }
         }
       }
@@ -734,6 +1141,50 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "No More Content"
+          }
+        }
+      }
+    },
+    "滚动": {
+      "comment": "弹幕模式：滚动",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scroll"
+          }
+        }
+      }
+    },
+    "滚动弹幕": {
+      "comment": "弹幕设置：显示滚动弹幕",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scrolling Danmaku"
+          }
+        }
+      }
+    },
+    "滚动速度": {
+      "comment": "弹幕设置：滚动时长档位",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scroll Speed"
+          }
+        }
+      }
+    },
+    "点按弹幕查看详情": {
+      "comment": "弹幕设置：点选弹幕开关",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tap a Danmaku for Details"
           }
         }
       }
@@ -903,6 +1354,28 @@
         }
       }
     },
+    "类型": {
+      "comment": "发送弹幕：模式选择",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Type"
+          }
+        }
+      }
+    },
+    "紧凑": {
+      "comment": "弹幕显示区域：紧凑",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Compact"
+          }
+        }
+      }
+    },
     "缺少稿件编号": {
       "comment": "详情页：无法建立评论模型",
       "localizations": {
@@ -1024,6 +1497,28 @@
         }
       }
     },
+    "输入弹幕内容": {
+      "comment": "发送弹幕：输入占位",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Enter a danmaku"
+          }
+        }
+      }
+    },
+    "迷你播放器": {
+      "comment": "设置页：迷你播放器开关",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mini Player"
+          }
+        }
+      }
+    },
     "退出后需要重新登录。": {
       "comment": "退出确认弹窗说明",
       "localizations": {
@@ -1042,6 +1537,39 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Sign Out"
+          }
+        }
+      }
+    },
+    "速度": {
+      "comment": "弹幕设置：分组标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Speed"
+          }
+        }
+      }
+    },
+    "速度越慢，同一条弹幕在画面上停留越久。": {
+      "comment": "弹幕设置：速度说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Slower speeds keep each danmaku on screen longer."
+          }
+        }
+      }
+    },
+    "重新播放": {
+      "comment": "mini player：播完后重播",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Replay"
           }
         }
       }
@@ -1068,6 +1596,50 @@
         }
       }
     },
+    "顶部": {
+      "comment": "弹幕模式：顶部固定",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Top"
+          }
+        }
+      }
+    },
+    "顶部弹幕": {
+      "comment": "弹幕设置：显示顶部固定弹幕",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Top Danmaku"
+          }
+        }
+      }
+    },
+    "颜色": {
+      "comment": "发送弹幕：分组标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Color"
+          }
+        }
+      }
+    },
+    "颜色 %lld": {
+      "comment": "发送弹幕：颜色色板的无障碍名称",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Color %lld"
+          }
+        }
+      }
+    },
     "首页": {
       "comment": "根标签标题",
       "localizations": {
@@ -1075,6 +1647,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Home"
+          }
+        }
+      }
+    },
+    "高级弹幕": {
+      "comment": "弹幕设置：显示高级弹幕",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Advanced Danmaku"
           }
         }
       }

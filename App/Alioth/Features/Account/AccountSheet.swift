@@ -3,7 +3,7 @@ import SwiftUI
 
 /// 账号面板：未登录是登录引导，已登录是账号信息与退出登录。
 ///
-/// 「设置」「关于」在本阶段只有占位行，内容由后续阶段实现。
+/// 「设置」进入设置页；「关于」在本阶段仍是占位行。
 struct AccountSheet: View {
   @Environment(\.accountModel) private var account
   @Environment(\.dismiss) private var dismiss
@@ -100,8 +100,8 @@ struct AccountSheet: View {
 
   private var placeholderSection: some View {
     Section {
-      LabeledContent("设置") {
-        Text("即将推出").foregroundStyle(.secondary)
+      NavigationLink("设置") {
+        SettingsView()
       }
       LabeledContent("关于") {
         Text("即将推出").foregroundStyle(.secondary)

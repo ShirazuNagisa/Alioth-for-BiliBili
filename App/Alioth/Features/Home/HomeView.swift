@@ -4,15 +4,16 @@ import UIKit
 
 /// 首页：推荐 / 热门双列卡片网格。
 ///
-/// - `navigationDestination` 在本页注册：zoom 转场要求卡片的 `matchedTransitionSource`
-///   与目的地的 `navigationTransition(.zoom(sourceID:in:))` 共用同一个 `@Namespace`；
-/// - 右上角账号入口继续用 `.accountToolbar()`。
+/// 点卡片不再 push 详情，而是把卡片封面 frame 交给 `PlaybackSession` 展开全屏详情；
+/// 收起时按设置收进 mini player 或回到这张卡片。
 struct HomeView: View {
   @Binding private var path: [Route]
-  @Namespace private var namespace
   @Environment(\.displayScale) private var displayScale
+  @Environment(\.playbackSession) private var playback
 
   @State private var model: HomeViewModel
+  /// 每张卡片封面的全局 frame，点卡片时交给展开动画做起点。
+  @State private var cardFrames: [String: CGRect] = [:]
 
   private let columns = [GridItem(.adaptive(minimum: Sizing.cardMinWidth), spacing: Spacing.l)]
 
@@ -40,7 +41,9 @@ struct HomeView: View {
       .padding(.vertical, Spacing.l)
     }
     .background { screenEdgeProbe }
+    .onPreferenceChange(CardCoverFrameKey.self) { cardFrames = $0 }
     .navigationTitle("首页")
+    .toolbarTitleDisplayMode(.inlineLarge)
     .accountToolbar()
     .refreshable { await model.refresh() }
     .task {
@@ -120,9 +123,42 @@ struct HomeView: View {
     return VideoCard(
       model: item,
       menuActions: model.menuActions(for: item),
-      onTap: route.map { target in { path.append(target) } },
-      // 转场 id 统一用 bvid（`model.id` 在 bvid 为空时会退化成 `aid:…`，与目的地对不上）。
-      transitionSource: route.map { _ in .init(id: item.bvid, in: namespace) }
+      onTap: route.map { _ in { openCard(item) } }
+    )
+    .background(
+      GeometryReader { proxy in
+        Color.clear.preference(
+          key: CardCoverFrameKey.self,
+          value: [item.bvid: coverFrame(proxy.frame(in: .global))]
+        )
+      }
+    )
+  }
+
+  /// 点卡片：把卡片封面 frame 交给会话，展开视频详情。
+  private func openCard(_ item: VideoCardModel) {
+    guard let playback else { return }
+    let frame = cardFrames[item.bvid] ?? .zero
+    playback.expandDetail(
+      request: PlaybackRequest(
+        bvid: item.bvid,
+        cid: item.cid ?? 0,
+        aid: item.aid,
+        title: item.title,
+        author: item.authorName,
+        coverURL: item.coverURL
+      ),
+      from: frame
+    )
+  }
+
+  /// 卡片封面（16:9）在全局坐标里的 frame；卡片 frame 含下方文字，封面只取顶部。
+  private func coverFrame(_ card: CGRect) -> CGRect {
+    CGRect(
+      x: card.minX,
+      y: card.minY,
+      width: card.width,
+      height: card.width / Sizing.coverAspectRatio
     )
   }
 
@@ -166,7 +202,6 @@ struct HomeView: View {
     switch route {
     case .video(let bvid, let cid):
       VideoDetailView(bvid: bvid, cid: cid)
-        .navigationTransition(.zoom(sourceID: bvid, in: namespace))
     case .creator(let mid):
       CreatorPlaceholderView(mid: mid)
     }
@@ -260,4 +295,12 @@ private final class PreviewActionService: VideoActionService {
     )
   }
   .previewArtworkLoader()
+}
+
+/// 收集每张卡片封面的全局 frame，供点卡片时做展开起点。
+private struct CardCoverFrameKey: PreferenceKey {
+  static var defaultValue: [String: CGRect] = [:]
+  static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
+    value.merge(nextValue()) { _, new in new }
+  }
 }

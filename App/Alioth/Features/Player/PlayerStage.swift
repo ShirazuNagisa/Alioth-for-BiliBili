@@ -4,7 +4,7 @@ import SwiftUI
 /// 播放舞台：承载面 + 手势层 + 控制层 + 状态浮层。
 /// 内联与全屏共用同一份，靠 `isFullscreen` 决定控制层的差异。
 struct PlayerStage: View {
-  let model: VideoPlayerViewModel
+  @Bindable var model: VideoPlayerViewModel
   let title: String
   let isFullscreen: Bool
   let onToggleFullscreen: () -> Void
@@ -45,6 +45,17 @@ struct PlayerStage: View {
       )
       .ignoresSafeArea(.all, edges: edges)
 
+      // 弹幕叠加层：在视频之上、控制层之下。全屏宿主盖住内联宿主时只有前台那份占用 inspector。
+      if model.danmakuEnabled, let danmaku = model.danmakuModel {
+        DanmakuOverlayView(
+          player: danmaku,
+          preferences: model.danmakuPreferences,
+          isFullscreen: isFullscreen,
+          isActive: isFullscreen || !model.isFullscreen
+        )
+        .ignoresSafeArea(.all, edges: edges)
+      }
+
       if model.showsControls {
         PlayerControlsView(
           model: model,
@@ -70,6 +81,25 @@ struct PlayerStage: View {
     .accessibilityAction(named: Text("播放或暂停")) { model.togglePlay() }
     .accessibilityAction(named: Text("后退 10 秒")) { model.skip(by: -10) }
     .accessibilityAction(named: Text("前进 10 秒")) { model.skip(by: 10) }
+    .sheet(isPresented: danmakuSettingsPresented) {
+      DanmakuSettingsView(preferences: model.danmakuPreferences)
+    }
+    .sheet(isPresented: danmakuComposerPresented) {
+      DanmakuComposerSheet(time: model.displayedTime, send: model.sendDanmaku)
+    }
+  }
+
+  /// 内联与全屏两个舞台共享同一份呈现状态，只让当前前台的那一个弹 sheet。
+  private var danmakuSettingsPresented: Binding<Bool> {
+    Binding(
+      get: { model.showsDanmakuSettings && isFullscreen == model.isFullscreen },
+      set: { model.showsDanmakuSettings = $0 })
+  }
+
+  private var danmakuComposerPresented: Binding<Bool> {
+    Binding(
+      get: { model.showsDanmakuComposer && isFullscreen == model.isFullscreen },
+      set: { model.showsDanmakuComposer = $0 })
   }
 
   private func hudView(_ hud: PlayerHUD, overrideText: String?) -> some View {

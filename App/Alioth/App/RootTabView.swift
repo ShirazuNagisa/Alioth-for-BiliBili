@@ -3,6 +3,7 @@ import SwiftUI
 
 /// 根容器：五个标签，每个标签一条独立的导航栈。
 struct RootTabView: View {
+  @Environment(\.playbackSession) private var playback
   @State private var selection: RootTab = .home
   @State private var homePath: [Route] = []
   @State private var dynamicsPath: [Route] = []
@@ -11,6 +12,24 @@ struct RootTabView: View {
   @State private var searchPath: [Route] = []
 
   var body: some View {
+    ZStack {
+      tabContent
+
+      // 详情全屏层：首页卡片和 mini player 都从这里展开，收起按设置进 mini 或回卡片。
+      if let playback, playback.isDetailExpanded, let request = playback.request {
+        ExpandedVideoDetail(
+          session: playback,
+          request: request,
+          originFrame: playback.detailOriginFrame,
+          collapseFrame: playback.detailCollapseFrame
+        )
+        .zIndex(10)
+      }
+    }
+    .environment(\.activeRootTab, selection)
+  }
+
+  private var tabContent: some View {
     TabView(selection: $selection) {
       Tab("首页", systemImage: "house", value: RootTab.home) {
         // 首页的 `navigationDestination` 由 `HomeView` 自己注册：
@@ -48,6 +67,43 @@ struct RootTabView: View {
       }
     }
     .tabBarMinimizeBehavior(.onScrollDown)
+    // iOS 26：标签栏上方的底部附件槽，Apple Music 式 mini player 的官方位置。
+    // 26.1+ 用 `isEnabled:` 在详情页/全屏时真正隐藏附件槽；26.0 只能用条件内容，
+    // 会出现一条空的玻璃胶囊（系统限制）。
+    .modifier(PlaybackBottomAccessory(session: playback, onOpen: { $0.expandDetailFromMini() }))
+  }
+}
+
+/// mini player 的底部附件槽封装。
+///
+/// iOS 26.1 的 `tabViewBottomAccessory(isEnabled:)` 可以在不需要时把整条附件槽隐藏；
+/// 26.0 只有条件内容版本，会残留一条空玻璃胶囊，属于系统限制。
+private struct PlaybackBottomAccessory: ViewModifier {
+  let session: PlaybackSession?
+  let onOpen: (PlaybackSession) -> Void
+
+  @ViewBuilder func body(content: Content) -> some View {
+    if #available(iOS 26.1, *) {
+      content.tabViewBottomAccessory(isEnabled: session?.isMiniPlayerMounted == true) {
+        if let session, session.isMiniPlayerMounted {
+          MiniPlayerView(
+            session: session,
+            onOpen: { onOpen(session) },
+            isHidden: session.isDetailExpanded
+          )
+        }
+      }
+    } else {
+      content.tabViewBottomAccessory {
+        if let session, session.isMiniPlayerMounted {
+          MiniPlayerView(
+            session: session,
+            onOpen: { onOpen(session) },
+            isHidden: session.isDetailExpanded
+          )
+        }
+      }
+    }
   }
 }
 

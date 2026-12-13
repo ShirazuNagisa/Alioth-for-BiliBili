@@ -28,6 +28,8 @@ public enum Sizing {
   public static let minTapTarget: CGFloat = 44
   public static let avatarSmall: CGFloat = 20
   public static let avatarMedium: CGFloat = 28
+  /// 根页面标题栏的头像（Apple Music 式）。
+  public static let avatarHeader: CGFloat = 36
   public static let avatarLarge: CGFloat = 44
   /// 视频封面固定 16:9。
   public static let coverAspectRatio: CGFloat = 16.0 / 9.0

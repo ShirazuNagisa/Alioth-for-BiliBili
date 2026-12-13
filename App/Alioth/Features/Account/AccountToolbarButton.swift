@@ -12,28 +12,41 @@ extension View {
 }
 
 private struct AccountToolbarModifier: ViewModifier {
-  @Environment(\.accountModel) private var account
-  @State private var showsAccount = false
-
   func body(content: Content) -> some View {
     content
       .toolbar {
         ToolbarItem(placement: .topBarTrailing) {
-          Button {
-            showsAccount = true
-          } label: {
-            if let avatarURL = account?.status.profile?.avatarURL {
-              AvatarView(url: avatarURL, size: .medium)
-            } else {
-              Image(systemName: "person.crop.circle")
-            }
-          }
-          .accessibilityLabel("账号")
+          AccountAvatarButton()
         }
+        .sharedBackgroundVisibility(.hidden)
       }
-      .sheet(isPresented: $showsAccount) {
-        AccountSheet()
+  }
+}
+
+/// 账号头像入口：已登录显示头像，未登录显示占位图标，点击打开账号面板。
+///
+/// 根页面的大标题行和（兼容用）导航栏工具项共用它；可点区域 44pt，视觉头像 28pt。
+struct AccountAvatarButton: View {
+  @Environment(\.accountModel) private var account
+  @State private var showsAccount = false
+
+  var body: some View {
+    Button {
+      showsAccount = true
+    } label: {
+      if let avatarURL = account?.status.profile?.avatarURL {
+        AvatarView(url: avatarURL, size: .header)
+      } else {
+        Image(systemName: "person.crop.circle")
+          .font(.title2)
+          .foregroundStyle(Color.secondary)
       }
+    }
+    .frame(minWidth: Sizing.minTapTarget, minHeight: Sizing.minTapTarget)
+    .accessibilityLabel("账号")
+    .sheet(isPresented: $showsAccount) {
+      AccountSheet()
+    }
   }
 }
 

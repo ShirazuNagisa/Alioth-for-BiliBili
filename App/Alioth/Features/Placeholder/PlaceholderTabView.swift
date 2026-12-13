@@ -1,3 +1,4 @@
+import AliothDesignSystem
 import SwiftUI
 
 /// 根标签的占位页：大标题 + `ContentUnavailableView`。
@@ -15,6 +16,7 @@ struct PlaceholderTabView: View {
       Text("该模块将在后续阶段完成")
     }
     .navigationTitle(title)
+    .toolbarTitleDisplayMode(.inlineLarge)
     .accountToolbar()
   }
 }

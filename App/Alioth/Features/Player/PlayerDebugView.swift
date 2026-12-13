@@ -8,7 +8,7 @@
   /// 数据来源是 `BiliAPI.shared.popular(1)` 的第一条；取不到就显示错误态，
   /// **不使用任何假视频或假进度**。
   struct PlayerDebugView: View {
-    @State private var service = PlaybackServiceAdapter()
+    @State private var session = PlaybackSession(service: PlaybackServiceAdapter())
     @State private var request: PlaybackRequest?
     @State private var failure: String?
 
@@ -16,7 +16,7 @@
       NavigationStack {
         VStack(spacing: Spacing.l) {
           if let request {
-            VideoPlayerView(request: request, service: service)
+            VideoPlayerView(request: request, session: session)
             Text(request.bvid)
               .font(.caption.monospacedDigit())
               .foregroundStyle(.secondary)

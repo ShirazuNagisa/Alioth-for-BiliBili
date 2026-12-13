@@ -6,11 +6,14 @@ import SwiftUI
 /// 只依赖契约 `PlaybackService`，所以 `#Preview` 可以用 mock 完全脱离内核。
 struct VideoPlayerView: View {
   let request: PlaybackRequest
+  let session: PlaybackSession
+  @Environment(\.activeRootTab) private var activeTab
   @State private var model: VideoPlayerViewModel
 
-  init(request: PlaybackRequest, service: any PlaybackService) {
+  init(request: PlaybackRequest, session: PlaybackSession) {
     self.request = request
-    _model = State(initialValue: VideoPlayerViewModel(service: service))
+    self.session = session
+    _model = State(initialValue: VideoPlayerViewModel(session: session))
   }
 
   var body: some View {
@@ -29,36 +32,30 @@ struct VideoPlayerView: View {
       }
       .allowsHitTesting(false)
     )
-    .task { await model.load(request) }
+    .task { await model.load(request, from: activeTab) }
     .onChange(of: request) { _, next in
       // 详情页切换分 P：同一个播放器换请求，不重建承载面。
-      Task { await model.load(next) }
+      Task { await model.load(next, from: activeTab) }
     }
-    .onAppear { UIDevice.current.beginGeneratingDeviceOrientationNotifications() }
+    .onAppear {
+      UIDevice.current.beginGeneratingDeviceOrientationNotifications()
+      session.setDetailVisible(true)
+    }
     .onDisappear {
       UIDevice.current.endGeneratingDeviceOrientationNotifications()
       // 全屏宿主是全屏模态：它盖上来时本视图也会收到 `onDisappear`。
-      // 此时不能销毁播放器，否则全屏里的同一份 model 会被 `stop()` 清空
-      // （实测表现为全屏黑屏、时长归零）。真正的页面离开才销毁。
-      if !model.isFullscreen { model.teardown() }
+      // 此时既不能销毁宿主（全屏共用同一个 model），也不能把详情页标记成“已离开”，
+      // 否则 mini player 会在全屏里冒出来。
+      if !model.isFullscreen {
+        session.setDetailVisible(false)
+        model.teardown()
+      }
     }
     .onReceive(
       NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)
     ) { _ in
       model.handleDeviceOrientation(UIDevice.current.orientation)
     }
-    .alert("提示", isPresented: noticeBinding) {
-      Button("好", role: .cancel) { model.placeholderNotice = nil }
-    } message: {
-      Text(model.placeholderNotice ?? "")
-    }
-  }
-
-  private var noticeBinding: Binding<Bool> {
-    Binding(
-      get: { model.placeholderNotice != nil },
-      set: { if !$0 { model.placeholderNotice = nil } }
-    )
   }
 }
 
@@ -75,5 +72,7 @@ struct PlayerFullscreenView: View {
 }
 
 #Preview("播放器") {
-  VideoPlayerView(request: .playerPreview, service: PreviewPlaybackService())
+  VideoPlayerView(
+    request: .playerPreview,
+    session: PlaybackSession(service: PreviewPlaybackService()))
 }

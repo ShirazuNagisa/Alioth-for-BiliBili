@@ -191,7 +191,17 @@ struct PlayerControlsView: View {
   private var danmakuMenu: some View {
     Menu {
       Toggle("弹幕开关", isOn: $model.danmakuEnabled)
-      Button("弹幕设置") { model.requestDanmakuSettings() }
+      Button {
+        model.presentDanmakuComposer()
+      } label: {
+        Label("发弹幕", systemImage: "paperplane")
+      }
+      .disabled(model.danmakuModel == nil)
+      Button {
+        model.presentDanmakuSettings()
+      } label: {
+        Label("弹幕设置", systemImage: "gearshape")
+      }
     } label: {
       menuLabel(
         systemImage: model.danmakuEnabled ? "text.bubble.fill" : "text.bubble",

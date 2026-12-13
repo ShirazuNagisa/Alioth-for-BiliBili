@@ -16,6 +16,10 @@ final class PlaybackServiceAdapter: PlaybackService {
   /// 内核模型。整个适配器只包这一层，App 层不直接碰内核播放类型。
   let model = PlayerModel()
 
+  /// 弹幕层的只读入口（阶段 3）：叠加层需要 `bullets` / `revision` / `engine` / `bulletInspector`，
+  /// 发送成功后要用同一实例回填 `didPost`。视图层只读，不持有或替换内核模型。
+  var danmakuModel: PlayerModel { model }
+
   /// 同一 slot 下的宿主共享一个 mpv drawable：内联宿主与全屏宿主之间因此可以无损交接画面，
   /// 旧宿主离开窗口时内核把 drawable 交给同 slot 的下一个宿主。
   private let slot = "alioth.player.surface"
