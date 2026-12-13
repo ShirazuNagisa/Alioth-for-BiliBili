@@ -165,7 +165,7 @@ struct HomeView: View {
   @ViewBuilder private func destination(for route: Route) -> some View {
     switch route {
     case .video(let bvid, let cid):
-      VideoDetailPlaceholderView(bvid: bvid, cid: cid)
+      VideoDetailView(bvid: bvid, cid: cid)
         .navigationTransition(.zoom(sourceID: bvid, in: namespace))
     case .creator(let mid):
       CreatorPlaceholderView(mid: mid)

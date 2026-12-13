@@ -8,7 +8,7 @@ struct RouteDestinationView: View {
   var body: some View {
     switch route {
     case .video(let bvid, let cid):
-      VideoDetailPlaceholderView(bvid: bvid, cid: cid)
+      VideoDetailView(bvid: bvid, cid: cid)
     case .creator(let mid):
       CreatorPlaceholderView(mid: mid)
     }

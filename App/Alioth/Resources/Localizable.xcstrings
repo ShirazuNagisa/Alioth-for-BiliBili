@@ -1,6 +1,61 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    "%@ 个内容": {
+      "comment": "收藏夹列表：内容数量",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ items"
+          }
+        }
+      }
+    },
+    "%@ 弹幕": {
+      "comment": "详情页：播放数据里的弹幕数",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ danmaku"
+          }
+        }
+      }
+    },
+    "%@ 播放": {
+      "comment": "详情页：播放数据里的播放量",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ views"
+          }
+        }
+      }
+    },
+    "%@ 粉丝": {
+      "comment": "详情页：UP 主粉丝数",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ followers"
+          }
+        }
+      }
+    },
+    "%lld 条回复": {
+      "comment": "楼中楼入口按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld replies"
+          }
+        }
+      }
+    },
     "UP 主空间": {
       "comment": "占位页标题：UP 主空间（Route.creator）",
       "localizations": {
@@ -78,6 +133,17 @@
         }
       }
     },
+    "关注": {
+      "comment": "详情页：关注按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Follow"
+          }
+        }
+      }
+    },
     "关闭": {
       "comment": "账号面板关闭按钮",
       "localizations": {
@@ -85,6 +151,39 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Close"
+          }
+        }
+      }
+    },
+    "内容": {
+      "comment": "详情页：简介 / 评论分段控件的无障碍标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Content"
+          }
+        }
+      }
+    },
+    "写评论…": {
+      "comment": "评论输入占位符",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Write a comment…"
+          }
+        }
+      }
+    },
+    "分P": {
+      "comment": "详情页：分 P 列表标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Parts"
           }
         }
       }
@@ -133,6 +232,17 @@
         }
       }
     },
+    "发送": {
+      "comment": "发送评论按钮的无障碍标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Send"
+          }
+        }
+      }
+    },
     "取消": {
       "comment": "取消按钮",
       "localizations": {
@@ -140,6 +250,50 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "取消回复": {
+      "comment": "取消回复目标",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cancel Reply"
+          }
+        }
+      }
+    },
+    "取消点赞": {
+      "comment": "评论取消点赞状态",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unlike"
+          }
+        }
+      }
+    },
+    "回复": {
+      "comment": "评论操作与楼中楼标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reply"
+          }
+        }
+      }
+    },
+    "回复 @%@": {
+      "comment": "输入条的回复目标提示",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Replying to @%@"
           }
         }
       }
@@ -177,6 +331,39 @@
         }
       }
     },
+    "完成": {
+      "comment": "详情页：收藏夹 sheet 的确认按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "展开": {
+      "comment": "详情页：展开简介",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Show More"
+          }
+        }
+      }
+    },
+    "已关注": {
+      "comment": "详情页：已关注状态按钮",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Following"
+          }
+        }
+      }
+    },
     "已扫码，请在手机上确认": {
       "comment": "扫码状态",
       "localizations": {
@@ -188,6 +375,50 @@
         }
       }
     },
+    "已投币": {
+      "comment": "详情页：投币操作的无障碍值",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Coins Given"
+          }
+        }
+      }
+    },
+    "已投满": {
+      "comment": "详情页：投币达到上限",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Coin Limit Reached"
+          }
+        }
+      }
+    },
+    "已收藏": {
+      "comment": "详情页：收藏操作的无障碍值",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favorited"
+          }
+        }
+      }
+    },
+    "已选中": {
+      "comment": "详情页：操作栏与分 P 的选中态",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Selected"
+          }
+        }
+      }
+    },
     "扫码登录": {
       "comment": "登录页标题与主按钮",
       "localizations": {
@@ -195,6 +426,50 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Sign In with QR Code"
+          }
+        }
+      }
+    },
+    "投 1 枚币": {
+      "comment": "详情页：投币菜单项",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Give 1 Coin"
+          }
+        }
+      }
+    },
+    "投 2 枚币": {
+      "comment": "详情页：投币菜单项",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Give 2 Coins"
+          }
+        }
+      }
+    },
+    "投币": {
+      "comment": "详情页：互动操作栏",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Coins"
+          }
+        }
+      }
+    },
+    "排序": {
+      "comment": "评论排序菜单的无障碍标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sort"
           }
         }
       }
@@ -221,6 +496,50 @@
         }
       }
     },
+    "收藏": {
+      "comment": "详情页：互动操作栏",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favorite"
+          }
+        }
+      }
+    },
+    "收藏夹": {
+      "comment": "详情页：收藏夹选择 sheet 标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favorites"
+          }
+        }
+      }
+    },
+    "收起": {
+      "comment": "详情页：收起简介",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Show Less"
+          }
+        }
+      }
+    },
+    "无法关注该 UP 主": {
+      "comment": "详情页：缺少 UP 主编号时的关注错误",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn’t Follow This Creator"
+          }
+        }
+      }
+    },
     "无法加载内容": {
       "comment": "首页首屏失败标题",
       "localizations": {
@@ -228,6 +547,39 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Unable to Load"
+          }
+        }
+      }
+    },
+    "无法加载视频": {
+      "comment": "详情页：详情加载失败",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn’t Load Video"
+          }
+        }
+      }
+    },
+    "无法加载评论": {
+      "comment": "评论加载失败标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn’t Load Comments"
+          }
+        }
+      }
+    },
+    "无法发送这条回复": {
+      "comment": "回复地址构造失败",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn’t Send This Reply"
           }
         }
       }
@@ -254,6 +606,28 @@
         }
       }
     },
+    "暂无可用视频源": {
+      "comment": "详情页：没有可播放的 cid",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No Playable Video"
+          }
+        }
+      }
+    },
+    "暂无评论": {
+      "comment": "空评论区标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No comments yet"
+          }
+        }
+      }
+    },
     "暂时无法标记为不感兴趣": {
       "comment": "负反馈失败提示",
       "localizations": {
@@ -261,6 +635,39 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Can't mark as not interested right now"
+          }
+        }
+      }
+    },
+    "最新": {
+      "comment": "评论排序",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Newest"
+          }
+        }
+      }
+    },
+    "未投币": {
+      "comment": "详情页：投币操作的无障碍值",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No Coins"
+          }
+        }
+      }
+    },
+    "未收藏": {
+      "comment": "详情页：收藏操作的无障碍值",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Not Favorited"
           }
         }
       }
@@ -276,6 +683,50 @@
         }
       }
     },
+    "未选中": {
+      "comment": "详情页：操作栏与分 P 的未选中态",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Not Selected"
+          }
+        }
+      }
+    },
+    "来发表第一条评论吧": {
+      "comment": "空评论区说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Be the first to comment."
+          }
+        }
+      }
+    },
+    "正在加载…": {
+      "comment": "详情页：正文加载中提示",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Loading…"
+          }
+        }
+      }
+    },
+    "没有可用的收藏夹": {
+      "comment": "详情页：收藏夹为空",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No Favorite Folders"
+          }
+        }
+      }
+    },
     "没有更多了": {
       "comment": "列表底部",
       "localizations": {
@@ -283,6 +734,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "No More Content"
+          }
+        }
+      }
+    },
+    "点赞": {
+      "comment": "评论点赞状态",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Like"
           }
         }
       }
@@ -316,6 +778,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Sign-in QR code"
+          }
+        }
+      }
+    },
+    "登录后参与评论": {
+      "comment": "未登录时的评论输入入口",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign in to comment"
           }
         }
       }
@@ -386,6 +859,17 @@
         }
       }
     },
+    "相关推荐": {
+      "comment": "详情页：相关推荐标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Related"
+          }
+        }
+      }
+    },
     "稍后再看": {
       "comment": "卡片长按菜单",
       "localizations": {
@@ -404,6 +888,39 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Waiting for scan"
+          }
+        }
+      }
+    },
+    "简介": {
+      "comment": "详情页：内容分段控件的一项",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Description"
+          }
+        }
+      }
+    },
+    "缺少稿件编号": {
+      "comment": "详情页：无法建立评论模型",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Missing archive ID"
+          }
+        }
+      }
+    },
+    "视频加载中": {
+      "comment": "详情页：播放器骨架态的无障碍标签",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Loading video"
           }
         }
       }
@@ -441,6 +958,17 @@
         }
       }
     },
+    "评论": {
+      "comment": "评论区标题",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comments"
+          }
+        }
+      }
+    },
     "该模块将在后续阶段完成": {
       "comment": "占位页说明：根标签",
       "localizations": {
@@ -459,6 +987,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "This page will be completed in a later stage."
+          }
+        }
+      }
+    },
+    "请先在哔哩哔哩客户端创建收藏夹": {
+      "comment": "详情页：收藏夹为空的说明",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Create a favorite folder in the Bilibili app first."
           }
         }
       }
@@ -536,6 +1075,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Home"
+          }
+        }
+      }
+    },
+    "默认": {
+      "comment": "详情页：默认收藏夹标记",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Default"
           }
         }
       }
