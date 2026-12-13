@@ -124,3 +124,4 @@ Playback/CastRelayHTTP.swift
 Playback/CastSession.swift
 Settings/AboutReset.swift
 Discover/AppLinkPage.swift
+Playback/CreatorCardLine.swift
