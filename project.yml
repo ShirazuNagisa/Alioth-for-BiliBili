@@ -13,17 +13,27 @@ packages:
     path: Packages/ColorKit
   AliothMediaKit:
     path: Packages/MediaKit
+  AliothDesignSystem:
+    path: Packages/AliothDesignSystem
 targets:
   Alioth:
     type: application
     platform: iOS
-    resources:
-      - path: App/Alioth/Resources
     sources:
+      # 旧界面移入 Legacy（excludes 排除），Resources/UpscaleAssets 单独以 folder 引用带入，
+      # 以保留包内目录结构——内核 UpscaleMetal 用 subdirectory: "UpscaleAssets" 取资源。
       - path: App/Alioth
+        excludes:
+          - Legacy
+          - Resources/UpscaleAssets
+      - path: App/Alioth/Resources/UpscaleAssets
+        type: folder
+        buildPhase: resources
       - path: Packages/AliothBiliCore/Sources/AliothBiliCore/Core
       - path: Packages/AliothBiliCore/Sources/AliothBiliCore/Media
     dependencies:
+      - package: AliothDesignSystem
+        product: AliothDesignSystem
       - package: AliothWire
         product: AliothWire
       - package: AliothArchive
@@ -40,6 +50,7 @@ targets:
         CADisableMinimumFrameDurationOnPhone: true
         CFBundleDisplayName: Alioth
         CFBundleName: Alioth
+        CFBundleDevelopmentRegion: zh-Hans
         UILaunchStoryboardName: ""
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: true
@@ -66,6 +77,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.alioth.app
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
         ONLY_ACTIVE_ARCH: YES
 schemes:
