@@ -66,6 +66,7 @@ struct ResumePoint: Codable {
     }
     save(points)
   }
+}
 
 // Kernel addition (missing-capabilities §2.10): per-item read/clear convenience
 // over the same store (read(_:) and forgetStoredPoints() already existed).
@@ -77,5 +78,4 @@ extension PlaybackMemory {
     points[id(cid, account: account)] = nil
     save(points)
   }
-}
 }

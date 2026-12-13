@@ -34,7 +34,7 @@ struct PlayerView: View {
           .frame(width: rect.width, height: rect.height)
           .background(.black)
           .overlay {
-            BulletOverlayView(items: model.bullets, time: model.seconds, revision: model.revision, clock: model.engine)
+            BulletOverlayView(items: model.bullets, time: model.seconds, revision: model.revision, clock: model.engine, inspector: model.bulletInspector)
           }
           .clipShape(.rect(cornerRadius: fullscreen ? 0 : 0))
           .position(x: geo.size.width / 2, y: geo.size.height / 2)

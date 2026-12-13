@@ -12,7 +12,7 @@ import os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, "..", "_reference", "LiLite", "Sources", "PiliNative")
-DST = os.path.join(ROOT, "Packages", "AliothCore", "Sources", "AliothCore")
+DST = os.path.join(ROOT, "Packages", "AliothBiliCore", "Sources", "AliothBiliCore", "Core")
 OVR = os.path.join(ROOT, "Tools", "overrides")
 MANIFEST = os.path.join(ROOT, "Tools", "core_files.txt")
 

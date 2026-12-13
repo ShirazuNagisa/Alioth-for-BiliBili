@@ -1,3 +1,5 @@
+// Split from LiLite Sources/PiliNative/Playback/PlayerModel.swift (whole file) + kernel additions:
+// bufferSeconds publishing (§2.11), play.rate persistence + notification (§2.12), owned BulletInspector (§2.13).
 import AVFoundation
 import Combine
 
@@ -22,6 +24,10 @@ final class PlayerModel: ObservableObject {
     set { progress.update(newValue, immediate: true) }
   }
   @Published var duration = 0.0
+  /// Buffered end position in seconds (missing-capabilities §2.11); derived each clock tick from engine.playbackBuffers.
+  @Published var bufferSeconds = 0.0
+  /// Danmaku inspector owned by the model (§2.13); overlay wiring reads locate/snapshot from it.
+  let bulletInspector = BulletInspector()
   @Published var playing = false
   @Published private(set) var hasPlayed = false
   @Published private(set) var pictureSize = CGSize.zero
@@ -56,6 +62,8 @@ final class PlayerModel: ObservableObject {
     set {
       if newValue.isFinite && newValue > 0 {
         engine.defaultRate = newValue
+        UserDefaults.standard.set(Double(newValue), forKey: "play.rate")
+        objectWillChange.send()
         if engine.engineKind == .avplayer, let item = player.currentItem { VideoTransport.prepare(player, item) }
       }
     }
@@ -538,6 +546,8 @@ final class PlayerModel: ObservableObject {
         if d.isFinite {
           let length = max(0, d)
           if self.duration != length { self.duration = length }
+          let buffered = self.engine.playbackBuffers.map(\.upperBound).max() ?? 0
+          if self.bufferSeconds != buffered { self.bufferSeconds = buffered }
         }
         if self.ready, self.engine.rate > 0 {
           if instant > 0 && !self.hasPlayed { self.hasPlayed = true }

@@ -1,3 +1,4 @@
+// Split from LiLite Sources/PiliNative/Playback/PlaybackMemory.swift (whole file) + §2.10 additions below.
 import Foundation
 
 struct ResumePoint: Codable {
@@ -63,6 +64,18 @@ struct ResumePoint: Codable {
         points[p.key] = nil
       }
     }
+    save(points)
+  }
+}
+
+// Kernel addition (missing-capabilities §2.10): per-item read/clear convenience
+// over the same store (read(_:) and forgetStoredPoints() already existed).
+extension PlaybackMemory {
+  static func resumeSeconds(cid: Int64, account: String?) -> Double {
+    read(id(cid, account: account))
+  }
+  static func forget(cid: Int64, account: String?) {
+    points[id(cid, account: account)] = nil
     save(points)
   }
 }
