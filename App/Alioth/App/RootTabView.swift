@@ -13,8 +13,12 @@ struct RootTabView: View {
   var body: some View {
     TabView(selection: $selection) {
       Tab("首页", systemImage: "house", value: RootTab.home) {
-        TabStack(path: $homePath) {
-          PlaceholderTabView(title: "首页", systemImage: "house")
+        // 首页的 `navigationDestination` 由 `HomeView` 自己注册：
+        // zoom 转场要求卡片的 `matchedTransitionSource` 与目的地的
+        // `navigationTransition(.zoom(sourceID:in:))` 共用同一个 namespace，
+        // 放在同一个作用域里最稳。其它标签仍用 `TabStack` 统一注册。
+        NavigationStack(path: $homePath) {
+          HomeView(path: $homePath)
         }
       }
 
