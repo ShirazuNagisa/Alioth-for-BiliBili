@@ -10,6 +10,7 @@ struct PlayerStage: View {
   let onToggleFullscreen: () -> Void
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
 
   var body: some View {
     ZStack {
@@ -66,14 +67,8 @@ struct PlayerStage: View {
         .transition(.opacity)
       }
 
-      statusOverlay
-
-      if model.isBoosting {
-        hudView(PlayerHUD(kind: .seek, value: 0, total: 0), overrideText: "2× 快进中")
-          .accessibilityHidden(true)
-      } else if let hud = model.hud {
-        hudView(hud, overrideText: nil)
-      }
+      PlayerStatusOverlay(model: model)
+      PlayerHUDOverlay(model: model)
     }
     .animation(reduceMotion ? nil : Motion.quick, value: model.showsControls)
     .background(Color.black)
@@ -87,6 +82,9 @@ struct PlayerStage: View {
     .sheet(isPresented: danmakuComposerPresented) {
       DanmakuComposerSheet(time: model.displayedTime, send: model.sendDanmaku)
     }
+    .onAppear { model.setAutoHideSuppressed(voiceOver) }
+    .onChange(of: voiceOver) { _, next in model.setAutoHideSuppressed(next) }
+    .onChange(of: model.state.isPlaying) { _, playing in model.handlePlayingChange(playing) }
   }
 
   /// 内联与全屏两个舞台共享同一份呈现状态，只让当前前台的那一个弹 sheet。
@@ -100,6 +98,21 @@ struct PlayerStage: View {
     Binding(
       get: { model.showsDanmakuComposer && isFullscreen == model.isFullscreen },
       set: { model.showsDanmakuComposer = $0 })
+  }
+
+}
+
+/// 手势 HUD。手势期间 60–120 Hz 更新，只让这个叶子重算。
+private struct PlayerHUDOverlay: View {
+  @Bindable var model: VideoPlayerViewModel
+
+  var body: some View {
+    if model.isBoosting {
+      hudView(PlayerHUD(kind: .seek, value: 0, total: 0), overrideText: "2× 快进中")
+        .accessibilityHidden(true)
+    } else if let hud = model.hud {
+      hudView(hud, overrideText: nil)
+    }
   }
 
   private func hudView(_ hud: PlayerHUD, overrideText: String?) -> some View {
@@ -116,9 +129,13 @@ struct PlayerStage: View {
     .accessibilityElement(children: .combine)
     .accessibilityLabel(Text(overrideText ?? hud.text))
   }
+}
 
-  @ViewBuilder
-  private var statusOverlay: some View {
+/// 播放错误/缓冲状态。独立成叶子视图，避免 4 Hz 的状态更新让整个 PlayerStage 重算。
+private struct PlayerStatusOverlay: View {
+  @Bindable var model: VideoPlayerViewModel
+
+  var body: some View {
     if let message = model.state.errorMessage {
       VStack(spacing: Spacing.m) {
         Image(systemName: "exclamationmark.triangle")
@@ -128,6 +145,7 @@ struct PlayerStage: View {
           .multilineTextAlignment(.center)
         Button("重试") { Task { await model.reload() } }
           .buttonStyle(.borderedProminent)
+          .frame(minHeight: Sizing.minTapTarget)
       }
       .foregroundStyle(.white)
       .padding(Spacing.l)

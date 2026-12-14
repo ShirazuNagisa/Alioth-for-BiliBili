@@ -35,7 +35,7 @@ struct DynamicImageGrid: View {
           .clipShape(.rect(cornerRadius: CornerRadius.control, style: .continuous))
       }
       .buttonStyle(.plain)
-      .accessibilityLabel("图片")
+      .accessibilityLabel("图片 1，共 \(pictures.count) 张")
     } else {
       LazyVGrid(columns: columns, spacing: Spacing.xs) {
         ForEach(Array(pictures.enumerated()), id: \.element.id) { index, picture in
@@ -47,7 +47,7 @@ struct DynamicImageGrid: View {
               .clipShape(.rect(cornerRadius: CornerRadius.badge, style: .continuous))
           }
           .buttonStyle(.plain)
-          .accessibilityLabel("图片")
+          .accessibilityLabel("图片 \(index + 1)，共 \(pictures.count) 张")
         }
       }
     }
@@ -78,7 +78,9 @@ struct DynamicGallery: View {
 
       TabView(selection: $index) {
         ForEach(Array(pictures.enumerated()), id: \.element.id) { offset, picture in
-          ArtworkImage(url: picture.url, contentMode: .fit, placeholderSystemImage: "photo")
+          ArtworkImage(
+            url: picture.url, contentMode: .fit, placeholderSystemImage: "photo",
+            accessibilityLabel: "图片 \(offset + 1) / \(pictures.count)")
             .tag(offset)
         }
       }

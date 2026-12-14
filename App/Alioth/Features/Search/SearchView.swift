@@ -8,6 +8,7 @@ import SwiftUI
 /// 本页只用 `NavigationLink(value:)` 与 `Link`，不重复注册 `navigationDestination`。
 struct SearchView: View {
   @State private var model: SearchViewModel
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   /// 真实入口：进页时才创建适配器。
   init() {
@@ -154,11 +155,11 @@ struct SearchView: View {
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(index < 3 ? Color.accentColor : Color.secondary)
-                .frame(width: 24, alignment: .leading)
+                .frame(minWidth: 24, alignment: .leading)
               Text(verbatim: trend.title)
                 .font(.subheadline)
                 .foregroundStyle(Color.primary)
-                .lineLimit(1)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
               Spacer(minLength: 0)
               if trend.keyword != trend.title {
                 Text(verbatim: trend.keyword)
@@ -491,7 +492,8 @@ private struct SearchSectionHeader: View {
         Button(actionTitle, action: action)
           .font(.subheadline)
           .foregroundStyle(Color.secondary)
-          .frame(minHeight: Sizing.minTapTarget)
+          .frame(minWidth: Sizing.minTapTarget, minHeight: Sizing.minTapTarget)
+          .contentShape(Rectangle())
       }
     }
   }

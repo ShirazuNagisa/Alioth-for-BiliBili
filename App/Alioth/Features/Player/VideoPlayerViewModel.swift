@@ -41,7 +41,9 @@ final class VideoPlayerViewModel {
   /// 弹幕设置（`dm.*` / `video.danmaku.enabled`）。整场播放共享一份，设置页与叠加层都读写它。
   let danmakuPreferences = DanmakuPreferences.shared
 
-  private(set) var state = PlaybackState()
+  /// 状态唯一事实源是 `PlaybackSession`；这里不再单独订阅 `service.states()`，
+  /// 否则同一份内核状态会被两条 AsyncStream 各桥接一次。
+  var state: PlaybackState { session.state }
   /// 当前播放请求，错误态的「重试」用它重放。
   private(set) var request: PlaybackRequest?
   /// 当前番剧选集；与 `request` 互斥。
@@ -67,8 +69,9 @@ final class VideoPlayerViewModel {
   private(set) var hud: PlayerHUD?
   /// 控制层自动隐藏的计时。
   private var hideTask: Task<Void, Never>?
-  private var observing: Task<Void, Never>?
   private var boostRestoreRate: Double = 1
+  /// VoiceOver 打开时禁止控制层自动隐藏，否则播放器会变成无控件空壳。
+  private var autoHideSuppressed = false
 
   private var seekOrigin: TimeInterval = 0
   private var seekDetents: SlideDetents?
@@ -93,7 +96,6 @@ final class VideoPlayerViewModel {
     }
     self.request = request
     self.episode = nil
-    observe()
     await session.load(request, from: tab)
     revealControls()
   }
@@ -102,7 +104,6 @@ final class VideoPlayerViewModel {
   func loadEpisode(_ episode: PlaybackEpisode, from tab: RootTab?) async {
     self.request = nil
     self.episode = episode
-    observe()
     await session.loadEpisode(episode, from: tab)
     revealControls()
   }
@@ -110,7 +111,6 @@ final class VideoPlayerViewModel {
   /// 错误态重试：按原请求重新加载。
   func reload() async {
     guard request != nil || episode != nil else { return }
-    observe()
     await session.reload()
     revealControls()
   }
@@ -120,32 +120,11 @@ final class VideoPlayerViewModel {
   func teardown() {
     hideTask?.cancel()
     hideTask = nil
-    observing?.cancel()
-    observing = nil
     scrubbing = nil
     hud = nil
     showsControls = true
   }
 
-  private func observe() {
-    guard observing == nil else { return }
-    let stream = service.states()
-    observing = Task { [weak self] in
-      for await next in stream {
-        guard let self else { break }
-        self.apply(next)
-      }
-    }
-  }
-
-  private func apply(_ next: PlaybackState) {
-    let wasPlaying = state.isPlaying
-    state = next
-    guard wasPlaying != next.isPlaying else { return }
-    // 屏幕常亮由 `PlaybackSession` 统一持有，页面退出后仍保持。
-    // 起播那一刻控制层还在，重新排一次自动隐藏。
-    if next.isPlaying { scheduleHide() }
-  }
 
   // MARK: - 传输命令
 
@@ -222,6 +201,12 @@ final class VideoPlayerViewModel {
     }
   }
 
+  /// 播放状态由会话唯一推送；起播时重新排一次自动隐藏。
+  func handlePlayingChange(_ playing: Bool) {
+    guard playing else { return }
+    revealControls()
+  }
+
   /// 显示控制层，并在播放中自动隐藏。
   func revealControls(autoHide: Bool = true) {
     showsControls = true
@@ -231,7 +216,19 @@ final class VideoPlayerViewModel {
     scheduleHide()
   }
 
+  /// 打开 VoiceOver 时让控制层常驻；关闭后恢复正常的 3.5 秒自动隐藏。
+  func setAutoHideSuppressed(_ suppressed: Bool) {
+    guard autoHideSuppressed != suppressed else { return }
+    autoHideSuppressed = suppressed
+    if suppressed {
+      revealControls(autoHide: false)
+    } else if showsControls {
+      scheduleHide()
+    }
+  }
+
   private func scheduleHide() {
+    guard !autoHideSuppressed else { return }
     hideTask?.cancel()
     hideTask = Task { [weak self] in
       do { try await Task.sleep(for: .seconds(3.5)) } catch { return }

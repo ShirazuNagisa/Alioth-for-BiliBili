@@ -13,8 +13,12 @@ struct BangumiView: View {
   let category: Int?
 
   @State private var model: BangumiViewModel
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-  private let posterColumns = [GridItem(.adaptive(minimum: 132), spacing: Spacing.l)]
+  private var posterColumns: [GridItem] {
+    let minimum = dynamicTypeSize.isAccessibilitySize ? 320.0 : 132
+    return [GridItem(.adaptive(minimum: minimum), spacing: Spacing.l)]
+  }
 
   init(category: Int? = nil) {
     self.init(category: category, service: BrowseServiceAdapter())

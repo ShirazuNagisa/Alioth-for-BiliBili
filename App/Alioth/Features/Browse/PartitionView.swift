@@ -9,7 +9,12 @@ struct PartitionView: View {
   let partitions: [PartitionModel]
   let route: (PartitionModel) -> Route
 
-  private let columns = [GridItem(.adaptive(minimum: 108), spacing: Spacing.s)]
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+  private var columns: [GridItem] {
+    let minimum = dynamicTypeSize.isAccessibilitySize ? 320.0 : 108
+    return [GridItem(.adaptive(minimum: minimum), spacing: Spacing.s)]
+  }
 
   var body: some View {
     LazyVGrid(columns: columns, spacing: Spacing.s) {
@@ -31,8 +36,8 @@ struct PartitionView: View {
       Text(verbatim: partition.title)
         .font(.subheadline)
         .foregroundStyle(Color.primary)
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
+        .lineLimit(2)
+        .minimumScaleFactor(1)
       Spacer(minLength: 0)
     }
     .padding(.horizontal, Spacing.m)

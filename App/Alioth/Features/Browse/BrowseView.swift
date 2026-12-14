@@ -10,6 +10,12 @@ import SwiftUI
 struct BrowseView: View {
   private let partitions: [PartitionModel]
   @State private var model: BrowseViewModel
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+  private var categoryColumns: [GridItem] {
+    let minimum = dynamicTypeSize.isAccessibilitySize ? 320.0 : 104
+    return [GridItem(.adaptive(minimum: minimum), spacing: Spacing.s)]
+  }
 
   init() {
     self.init(service: BrowseServiceAdapter(), partitions: BrowseMapper.partitions)
@@ -150,10 +156,7 @@ struct BrowseView: View {
   private var categorySection: some View {
     VStack(alignment: .leading, spacing: Spacing.m) {
       sectionHeader("番剧 / 影视分类", subtitle: nil, more: nil, moreTitle: "")
-      LazyVGrid(
-        columns: [GridItem(.adaptive(minimum: 104), spacing: Spacing.s)],
-        spacing: Spacing.s
-      ) {
+      LazyVGrid(columns: categoryColumns, spacing: Spacing.s) {
         ForEach(BangumiCategory.all) { category in
           NavigationLink(value: Route.bangumi(category: category.id)) {
             HStack(spacing: Spacing.s) {
@@ -164,7 +167,7 @@ struct BrowseView: View {
               Text(verbatim: category.title)
                 .font(.subheadline)
                 .foregroundStyle(Color.primary)
-                .lineLimit(1)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
               Spacer(minLength: 0)
             }
             .padding(.horizontal, Spacing.m)

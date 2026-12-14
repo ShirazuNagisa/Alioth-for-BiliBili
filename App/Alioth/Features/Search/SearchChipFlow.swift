@@ -67,6 +67,9 @@ struct SearchChip: View {
   var isSelected = false
   let action: () -> Void
 
+  @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
+  @Environment(\.colorSchemeContrast) private var contrast
+
   var body: some View {
     Button(action: action) {
       HStack(spacing: Spacing.xs) {
@@ -82,8 +85,15 @@ struct SearchChip: View {
       .padding(.horizontal, Spacing.m)
       .padding(.vertical, Spacing.s)
       .background(
-        isSelected ? Color.accentColor.opacity(0.15) : Color.secondary.opacity(0.12),
+        isSelected
+          ? Color.accentColor.opacity(contrast == .increased ? 0.28 : 0.15)
+          : Color.secondary.opacity(contrast == .increased ? 0.22 : 0.12),
         in: Capsule())
+      .overlay {
+        if isSelected, differentiate {
+          Capsule().strokeBorder(Color.primary, lineWidth: 2)
+        }
+      }
       .contentShape(Capsule())
       .frame(minHeight: Sizing.minTapTarget)
     }

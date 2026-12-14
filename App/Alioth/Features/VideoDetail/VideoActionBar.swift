@@ -12,13 +12,29 @@ struct VideoActionBar: View {
   let onCoins: (Int) -> Void
   let onFavorite: () -> Void
 
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
   var body: some View {
-    HStack(alignment: .top, spacing: Spacing.s) {
-      likeButton
-      coinButton
-      favoriteButton
-      shareButton
+    Group {
+      if dynamicTypeSize.isAccessibilitySize {
+        LazyVGrid(
+          columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Spacing.m
+        ) {
+          items
+        }
+      } else {
+        HStack(alignment: .top, spacing: Spacing.s) {
+          items
+        }
+      }
     }
+  }
+
+  @ViewBuilder private var items: some View {
+    likeButton
+    coinButton
+    favoriteButton
+    shareButton
   }
 
   // MARK: - 点赞
@@ -34,7 +50,11 @@ struct VideoActionBar: View {
     }
     .buttonStyle(.plain)
     .accessibilityLabel(Text("点赞"))
-    .accessibilityValue(Text(selectionValue(engagement.isLiked, on: "已选中", off: "未选中")))
+    .accessibilityValue(
+      Text(
+        selectionValue(
+          engagement.isLiked, on: "已选中", off: "未选中",
+          count: CountFormatter.string(from: detail.likeCount))))
   }
 
   // MARK: - 投币
@@ -61,7 +81,10 @@ struct VideoActionBar: View {
       }
       .accessibilityLabel(Text("投币"))
       .accessibilityValue(
-        Text(selectionValue(engagement.isCoined, on: "已投币", off: "未投币")))
+        Text(
+          selectionValue(
+            engagement.isCoined, on: "已投币", off: "未投币",
+            count: CountFormatter.string(from: detail.coinCount))))
     } else {
       // 已投满：显示填充态并禁用（保留填充图标，避免被系统 disabled 淡化）。
       item(
@@ -72,7 +95,11 @@ struct VideoActionBar: View {
       )
       .accessibilityElement(children: .ignore)
       .accessibilityLabel(Text("投币"))
-      .accessibilityValue(Text("已投满"))
+      .accessibilityValue(
+        Text(
+          selectionValue(
+            true, on: "已投满", off: "未投满",
+            count: CountFormatter.string(from: detail.coinCount))))
     }
   }
 
@@ -90,7 +117,10 @@ struct VideoActionBar: View {
     .buttonStyle(.plain)
     .accessibilityLabel(Text("收藏"))
     .accessibilityValue(
-      Text(selectionValue(engagement.isFavorited, on: "已收藏", off: "未收藏")))
+      Text(
+        selectionValue(
+          engagement.isFavorited, on: "已收藏", off: "未收藏",
+          count: CountFormatter.string(from: detail.favoriteCount))))
   }
 
   // MARK: - 分享
@@ -106,6 +136,7 @@ struct VideoActionBar: View {
     }
     .buttonStyle(.plain)
     .accessibilityLabel(Text("分享"))
+    .accessibilityValue(Text(CountFormatter.string(from: detail.shareCount) ?? ""))
   }
 
   // MARK: - 组件
@@ -135,8 +166,13 @@ struct VideoActionBar: View {
     .contentShape(Rectangle())
   }
 
-  private func selectionValue(_ isActive: Bool, on: String.LocalizationValue, off: String.LocalizationValue) -> String {
-    isActive ? String(localized: on) : String(localized: off)
+  private func selectionValue(
+    _ isActive: Bool, on: String.LocalizationValue, off: String.LocalizationValue,
+    count: String? = nil
+  ) -> String {
+    let state = isActive ? String(localized: on) : String(localized: off)
+    guard let count, !count.isEmpty else { return state }
+    return "\(state)，\(count)"
   }
 
   /// 分享链接。bvid 从详情来，正常情况下一定合法；兜底站点首页避免强解包崩溃。

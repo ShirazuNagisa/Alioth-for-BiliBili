@@ -12,10 +12,17 @@ struct HomeView: View {
   @Environment(\.playbackSession) private var playback
 
   @State private var model: HomeViewModel
-  /// 每张卡片封面的全局 frame，点卡片时交给展开动画做起点。
-  @State private var cardFrames: [String: CGRect] = [:]
+  /// 每张卡片封面的全局 frame。用非 Observable 的引用类型保存：
+  /// 滚动时几何值持续变化，写它不能触发 HomeView.body 反复失效。
+  @State private var frameStore = CardFrameStore()
 
-  private let columns = [GridItem(.adaptive(minimum: Sizing.cardMinWidth), spacing: Spacing.l)]
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+  private var columns: [GridItem] {
+    // 无障碍大字号下双列会把标题压成每列几个字；退回单列保证可读。
+    let minimum = dynamicTypeSize.isAccessibilitySize ? 360.0 : Sizing.cardMinWidth
+    return [GridItem(.adaptive(minimum: minimum), spacing: Spacing.l)]
+  }
 
   init(path: Binding<[Route]>) {
     _path = path
@@ -41,7 +48,6 @@ struct HomeView: View {
       .padding(.vertical, Spacing.l)
     }
     .background { screenEdgeProbe }
-    .onPreferenceChange(CardCoverFrameKey.self) { cardFrames = $0 }
     .navigationTitle("首页")
     .toolbarTitleDisplayMode(.inlineLarge)
     .accountToolbar()
@@ -127,10 +133,11 @@ struct HomeView: View {
     )
     .background(
       GeometryReader { proxy in
-        Color.clear.preference(
-          key: CardCoverFrameKey.self,
-          value: [item.bvid: coverFrame(proxy.frame(in: .global))]
-        )
+        Color.clear
+          .onAppear { frameStore.store(item.bvid, coverFrame(proxy.frame(in: .global))) }
+          .onChange(of: proxy.frame(in: .global)) { _, next in
+            frameStore.store(item.bvid, coverFrame(next))
+          }
       }
     )
   }
@@ -138,7 +145,7 @@ struct HomeView: View {
   /// 点卡片：把卡片封面 frame 交给会话，展开视频详情。
   private func openCard(_ item: VideoCardModel) {
     guard let playback else { return }
-    let frame = cardFrames[item.bvid] ?? .zero
+    let frame = frameStore.frame(for: item.bvid)
     playback.expandDetail(
       request: PlaybackRequest(
         bvid: item.bvid,
@@ -292,10 +299,16 @@ private final class PreviewActionService: VideoActionService {
   .previewArtworkLoader()
 }
 
-/// 收集每张卡片封面的全局 frame，供点卡片时做展开起点。
-private struct CardCoverFrameKey: PreferenceKey {
-  static var defaultValue: [String: CGRect] = [:]
-  static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
-    value.merge(nextValue()) { _, new in new }
+/// 卡片封面 frame 的旁路存储；不是 `@Observable`，滚动量测不会让首页失效。
+@MainActor
+private final class CardFrameStore {
+  private var frames: [String: CGRect] = [:]
+
+  func store(_ id: String, _ frame: CGRect) {
+    frames[id] = frame
+  }
+
+  func frame(for id: String) -> CGRect {
+    frames[id] ?? .zero
   }
 }

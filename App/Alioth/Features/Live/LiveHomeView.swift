@@ -8,8 +8,14 @@ import SwiftUI
 /// 移动端两级分区树，需要授权，取不到就整行隐藏，**不伪造分区**。
 struct LiveHomeView: View {
   @State private var model: LiveHomeViewModel
+  @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
+  @Environment(\.colorSchemeContrast) private var contrast
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-  private let columns = [GridItem(.adaptive(minimum: Sizing.cardMinWidth), spacing: Spacing.l)]
+  private var columns: [GridItem] {
+    let minimum = dynamicTypeSize.isAccessibilitySize ? 360.0 : Sizing.cardMinWidth
+    return [GridItem(.adaptive(minimum: minimum), spacing: Spacing.l)]
+  }
 
   init() {
     _model = State(initialValue: LiveHomeViewModel(service: LiveServiceAdapter()))
@@ -64,8 +70,15 @@ struct LiveHomeView: View {
         .padding(.horizontal, Spacing.m)
         .padding(.vertical, Spacing.s)
         .background(
-          selected ? Color.accentColor.opacity(0.15) : Color.secondary.opacity(0.12),
+          selected
+            ? Color.accentColor.opacity(contrast == .increased ? 0.28 : 0.15)
+            : Color.secondary.opacity(contrast == .increased ? 0.22 : 0.12),
           in: Capsule())
+        .overlay {
+          if selected, differentiate {
+            Capsule().strokeBorder(Color.primary, lineWidth: 2)
+          }
+        }
         .contentShape(Capsule())
         .frame(minHeight: Sizing.minTapTarget)
     }

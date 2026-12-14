@@ -19,11 +19,13 @@ struct MiniPlayerView: View {
       playButton
       closeButton
     }
+    // 底部附件槽高度由系统约束，无法容纳 AX 全档字号；保留标题的可读性上限，
+    // 完整标题仍通过 VoiceOver label 播报。
     .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     .padding(.horizontal, Spacing.m)
     .frame(height: 56)
     .overlay(alignment: .topLeading) {
-      progressLine
+      if !isHidden { progressLine }
     }
     .opacity(isHidden ? 0 : 1)
     .allowsHitTesting(!isHidden)
@@ -121,14 +123,13 @@ struct MiniPlayerView: View {
   // MARK: - 进度
 
   private var progressLine: some View {
-    GeometryReader { proxy in
-      Rectangle()
-        .fill(Color.accentColor)
-        .frame(width: proxy.size.width * session.progress, height: 1.5)
-    }
-    .frame(height: 1.5)
-    .allowsHitTesting(false)
-    .animation(reduceMotion ? nil : .linear(duration: 0.25), value: session.progress)
+    // 用合成层缩放而不是逐帧改宽度，避免播放期间持续触发布局。
+    Rectangle()
+      .fill(Color.accentColor)
+      .frame(height: 1.5)
+      .scaleEffect(x: session.progress, y: 1, anchor: .leading)
+      .allowsHitTesting(false)
+      .animation(reduceMotion ? nil : .linear(duration: 0.25), value: session.progress)
   }
 }
 

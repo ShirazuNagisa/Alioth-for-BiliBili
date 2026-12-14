@@ -7,32 +7,45 @@ import SwiftUI
 /// 不占用箭头位置，也不会被误点。
 struct LibraryRow: View {
   let item: LibraryRowModel
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-  private let thumbnailWidth: CGFloat = 96
+  private var thumbnailWidth: CGFloat { dynamicTypeSize.isAccessibilitySize ? 160 : 96 }
   private var thumbnailHeight: CGFloat { thumbnailWidth / Sizing.coverAspectRatio }
 
   var body: some View {
-    HStack(spacing: Spacing.m) {
-      thumbnail
-      VStack(alignment: .leading, spacing: Spacing.xxs) {
-        Text(item.title)
-          .font(.body)
-          .lineLimit(2)
-        if let subtitle {
-          Text(subtitle)
-            .font(.footnote)
-            .foregroundStyle(Color.secondary)
-            .lineLimit(1)
+    Group {
+      if dynamicTypeSize.isAccessibilitySize {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+          thumbnail
+          info
+          if let badge = displayBadge { Badge(badge) }
         }
-      }
-      Spacer(minLength: Spacing.s)
-      if let badge = displayBadge {
-        Badge(badge)
+      } else {
+        HStack(spacing: Spacing.m) {
+          thumbnail
+          info
+          Spacer(minLength: Spacing.s)
+          if let badge = displayBadge { Badge(badge) }
+        }
       }
     }
     .padding(.vertical, Spacing.xs)
     .opacity(item.isUnavailable ? 0.5 : 1)
     .accessibilityElement(children: .combine)
+  }
+
+  private var info: some View {
+    VStack(alignment: .leading, spacing: Spacing.xxs) {
+      Text(item.title)
+        .font(.body)
+        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
+      if let subtitle {
+        Text(subtitle)
+          .font(.footnote)
+          .foregroundStyle(Color.secondary)
+          .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
+      }
+    }
   }
 
   @ViewBuilder private var thumbnail: some View {

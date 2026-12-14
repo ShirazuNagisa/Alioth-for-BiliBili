@@ -132,6 +132,7 @@ final class LiveChatHost: LiveChatHosting {
   private(set) var roomTitle: String?
   private(set) var watchedText: String?
   private(set) var online: Int64?
+  @ObservationIgnored private var rawLineIDs: [UUID] = []
 
   init() {
     chat.objectWillChange
@@ -154,7 +155,21 @@ final class LiveChatHost: LiveChatHosting {
   }
 
   private func refresh() {
-    lines = chat.lines.map(LiveMapper.chat)
+    let raw = chat.lines
+    // 内核每次 `objectWillChange` 都会把最多 250 行交出来；只在追加时映射新增片段，
+    // 避免每条弹幕都把整页重新分配一遍。头部被淘汰时前缀会变，退化为全量重建。
+    if raw.count >= rawLineIDs.count,
+      zip(raw.prefix(rawLineIDs.count), rawLineIDs).allSatisfy({ $0.id == $1 })
+    {
+      let appended = raw.dropFirst(rawLineIDs.count).map(LiveMapper.chat)
+      if !appended.isEmpty {
+        lines.append(contentsOf: appended)
+        if lines.count > 250 { lines.removeFirst(lines.count - 250) }
+      }
+    } else {
+      lines = raw.map(LiveMapper.chat)
+    }
+    rawLineIDs = raw.map(\.id)
     status = chat.status
     roomTitle = chat.roomTitle
     watchedText = chat.watched

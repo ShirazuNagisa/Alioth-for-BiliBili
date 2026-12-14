@@ -14,6 +14,7 @@ struct LoginView: View {
   @State private var ticket: QRLoginTicket?
   @State private var phase: Phase = .idle
   @State private var isStarting = false
+  @ScaledMetric(relativeTo: .body) private var qrSize: CGFloat = 200
 
   private enum Phase: Equatable {
     case idle
@@ -24,18 +25,25 @@ struct LoginView: View {
   }
 
   var body: some View {
-    VStack(spacing: Spacing.xl) {
-      Spacer(minLength: 0)
-      header
-      if ticket != nil || phase != .idle {
-        content
+    ScrollView {
+      VStack(spacing: Spacing.xl) {
+        header
+        if ticket != nil || phase != .idle {
+          content
+        }
       }
-      Spacer(minLength: 0)
-      primaryButton
+      .padding(Spacing.xl)
+      .frame(maxWidth: .infinity)
     }
-    .padding(Spacing.xl)
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    // 主按钮固定在安全区，任何 Dynamic Type 档位都不会被内容挤出屏幕。
+    .safeAreaInset(edge: .bottom) {
+      primaryButton
+        .padding(.horizontal, Spacing.xl)
+        .padding(.vertical, Spacing.m)
+        .background(.bar)
+    }
     .navigationTitle("登录")
+    .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       ToolbarItem(placement: .cancellationAction) {
         Button("取消") { dismiss() }
@@ -85,7 +93,7 @@ struct LoginView: View {
         .interpolation(.none)
         .resizable()
         .scaledToFit()
-        .frame(width: 200, height: 200)
+        .frame(width: min(qrSize, 260), height: min(qrSize, 260))
         .padding(Spacing.l)
         .background(
           .quaternary,
@@ -93,7 +101,7 @@ struct LoginView: View {
         )
     } else {
       ProgressView()
-        .frame(width: 200, height: 200)
+        .frame(width: min(qrSize, 260), height: min(qrSize, 260))
     }
   }
 

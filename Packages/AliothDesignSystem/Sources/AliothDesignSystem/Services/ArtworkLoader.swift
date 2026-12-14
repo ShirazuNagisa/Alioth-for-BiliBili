@@ -20,6 +20,10 @@ public enum ArtworkSizing {
   public static func pixels(for size: CGSize, scale: CGFloat) -> Int {
     let edge = max(size.width, size.height)
     guard edge > 0 else { return 96 }
-    return max(96, Int((edge * min(8, max(1, scale))).rounded(.up)))
+    let required = edge * min(8, max(1, scale))
+    // 内核缓存键按固定桶复用；请求精确像素会让同一封面在不同页面重复解码。
+    // 取最接近显示需求的桶，避免向上取整把 491px 的卡片解码成 768px（内存会明显上涨）。
+    let buckets = [96, 192, 384, 768, 1536, 2048]
+    return buckets.min(by: { abs(CGFloat($0) - required) < abs(CGFloat($1) - required) }) ?? 2048
   }
 }

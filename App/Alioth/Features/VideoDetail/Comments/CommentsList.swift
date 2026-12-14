@@ -52,6 +52,8 @@ struct CommentsList: View {
       } label: {
         Label(sortTitle(model.sort), systemImage: "arrow.up.arrow.down")
           .font(.subheadline)
+          .frame(minHeight: Sizing.minTapTarget)
+          .contentShape(Rectangle())
       }
       .accessibilityLabel("排序")
     }

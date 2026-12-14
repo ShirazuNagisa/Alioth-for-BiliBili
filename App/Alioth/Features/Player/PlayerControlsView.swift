@@ -246,6 +246,8 @@ private struct PlayerIconButton: View {
           width: isProminent ? Sizing.avatarLarge + Spacing.m : Sizing.minTapTarget,
           height: isProminent ? Sizing.avatarLarge + Spacing.m : Sizing.minTapTarget
         )
+        // 亮画面上白色传输键会失去对比；给一个轻量深色圆形衬底（不是内容玻璃）。
+        .background(.black.opacity(isProminent ? 0.35 : 0.28), in: .circle)
         .contentShape(.rect)
     }
     .buttonStyle(.plain)

@@ -13,7 +13,10 @@ struct RootTabView: View {
 
   var body: some View {
     ZStack {
+      // 详情展开时底层页面仍在视觉上被盖住；无障碍树也必须一起隐藏，
+      // 否则 VoiceOver 会滑进首页卡片 / Tab 栏 / mini player。
       tabContent
+        .accessibilityHidden(playback?.isDetailExpanded == true)
 
       // 详情全屏层：首页卡片和 mini player 都从这里展开，收起按设置进 mini 或回卡片。
       if let playback, playback.isDetailExpanded, let request = playback.request {

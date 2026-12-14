@@ -45,7 +45,7 @@ struct LiveRoomView: View {
       Divider()
         .padding(.top, Spacing.s)
       chatHeader
-      LiveChatList(lines: model.chatLines)
+      LiveChatSection(model: model)
     }
     .background(Color(uiColor: .systemBackground))
     .navigationTitle(model.anchorName ?? "直播间")
@@ -428,7 +428,7 @@ private struct LiveFullscreenStage: View {
             .lineLimit(1)
         }
       }
-      LiveChatList(lines: model.chatLines)
+      LiveChatSection(model: model)
     }
     .padding(.vertical, Spacing.m)
     .frame(maxHeight: .infinity, alignment: .top)
@@ -437,6 +437,15 @@ private struct LiveFullscreenStage: View {
 }
 
 // MARK: - 弹幕列表
+
+/// 弹幕观察的隔离层：只有这个子树随弹幕数组失效，播放器和房间头部不重算。
+private struct LiveChatSection: View {
+  let model: LiveRoomViewModel
+
+  var body: some View {
+    LiveChatList(lines: model.chatLines)
+  }
+}
 
 /// 简单弹幕列表：可滚动、新消息自动到底。
 private struct LiveChatList: View {

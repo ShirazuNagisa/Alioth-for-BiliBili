@@ -34,15 +34,18 @@ struct AccountAvatarButton: View {
     Button {
       showsAccount = true
     } label: {
-      if let avatarURL = account?.status.profile?.avatarURL {
-        AvatarView(url: avatarURL, size: .header)
-      } else {
-        Image(systemName: "person.crop.circle")
-          .font(.title2)
-          .foregroundStyle(Color.secondary)
+      Group {
+        if let avatarURL = account?.status.profile?.avatarURL {
+          AvatarView(url: avatarURL, size: .header)
+        } else {
+          Image(systemName: "person.crop.circle")
+            .font(.title2)
+            .foregroundStyle(Color.secondary)
+        }
       }
+      .frame(width: Sizing.minTapTarget, height: Sizing.minTapTarget)
+      .contentShape(Rectangle())
     }
-    .frame(minWidth: Sizing.minTapTarget, minHeight: Sizing.minTapTarget)
     .accessibilityLabel("账号")
     .sheet(isPresented: $showsAccount) {
       AccountSheet()

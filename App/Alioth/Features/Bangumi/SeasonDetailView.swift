@@ -21,6 +21,7 @@ struct SeasonDetailView: View {
   @Environment(\.playbackSession) private var playback
   @Environment(\.accountModel) private var account
   @Environment(\.activeRootTab) private var activeTab
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   init(id: Int64) {
     self.init(id: id, service: BrowseServiceAdapter())
@@ -88,44 +89,61 @@ struct SeasonDetailView: View {
   // MARK: - 头部
 
   private func header(_ detail: SeasonDetailModel) -> some View {
-    HStack(alignment: .top, spacing: Spacing.l) {
-      ArtworkImage(url: detail.coverURL)
-        .frame(width: 112, height: 149)
-        .clipShape(.rect(cornerRadius: CornerRadius.card, style: .continuous))
-
-      VStack(alignment: .leading, spacing: Spacing.s) {
-        Text(verbatim: detail.title)
-          .font(.title3.weight(.semibold))
-          .lineLimit(3)
-
-        if let subtitle = detail.subtitle, !subtitle.isEmpty {
-          Text(verbatim: subtitle)
-            .font(.subheadline)
-            .foregroundStyle(Color.secondary)
-            .lineLimit(2)
+    Group {
+      if dynamicTypeSize.isAccessibilitySize {
+        VStack(alignment: .leading, spacing: Spacing.l) {
+          cover(detail)
+          headerInfo(detail)
         }
-
-        if let rating = detail.rating {
-          ratingRow(rating)
+      } else {
+        HStack(alignment: .top, spacing: Spacing.l) {
+          cover(detail)
+          headerInfo(detail)
         }
-
-        if let meta = metaLine(detail) {
-          Text(verbatim: meta)
-            .font(.caption)
-            .foregroundStyle(Color.secondary)
-            .lineLimit(2)
-        }
-
-        if let restriction = detail.restriction, !restriction.isEmpty {
-          Label(restriction, systemImage: "exclamationmark.triangle")
-            .font(.caption)
-            .foregroundStyle(Color.orange)
-        }
-
-        followControl(detail)
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
     }
+  }
+
+  private func cover(_ detail: SeasonDetailModel) -> some View {
+    ArtworkImage(url: detail.coverURL)
+      .frame(width: 112, height: 149)
+      .clipShape(.rect(cornerRadius: CornerRadius.card, style: .continuous))
+      .accessibilityHidden(true)
+  }
+
+  private func headerInfo(_ detail: SeasonDetailModel) -> some View {
+    VStack(alignment: .leading, spacing: Spacing.s) {
+      Text(verbatim: detail.title)
+        .font(.title3.weight(.semibold))
+        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 5 : 3)
+
+      if let subtitle = detail.subtitle, !subtitle.isEmpty {
+        Text(verbatim: subtitle)
+          .font(.subheadline)
+          .foregroundStyle(Color.secondary)
+          .lineLimit(3)
+      }
+
+      if let rating = detail.rating {
+        ratingRow(rating)
+      }
+
+      if let meta = metaLine(detail) {
+        Text(verbatim: meta)
+          .font(.caption)
+          .foregroundStyle(Color.secondary)
+          .lineLimit(3)
+      }
+
+      if let restriction = detail.restriction, !restriction.isEmpty {
+        Label(restriction, systemImage: "exclamationmark.triangle")
+          .font(.caption)
+          .foregroundStyle(Color.orange)
+      }
+
+      followControl(detail)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
   }
 
   private func ratingRow(_ rating: SeasonRatingModel) -> some View {
@@ -194,6 +212,13 @@ struct SeasonDetailView: View {
 
   // MARK: - 选集
 
+  private var episodeColumns: [GridItem] {
+    if dynamicTypeSize.isAccessibilitySize {
+      return [GridItem(.flexible())]
+    }
+    return [GridItem(.adaptive(minimum: 96), spacing: Spacing.s)]
+  }
+
   private func episodesSection(_ detail: SeasonDetailModel) -> some View {
     VStack(alignment: .leading, spacing: Spacing.m) {
       HStack(alignment: .firstTextBaseline) {
@@ -211,10 +236,7 @@ struct SeasonDetailView: View {
           Text(verbatim: group.title)
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Color.secondary)
-          LazyVGrid(
-            columns: [GridItem(.adaptive(minimum: 96), spacing: Spacing.s)],
-            spacing: Spacing.s
-          ) {
+          LazyVGrid(columns: episodeColumns, spacing: Spacing.s) {
             ForEach(group.episodes) { episode in
               episodeButton(episode)
             }
@@ -245,7 +267,7 @@ struct SeasonDetailView: View {
             .foregroundStyle(Color.secondary)
         }
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
+      .frame(maxWidth: .infinity, minHeight: Sizing.minTapTarget, alignment: .leading)
       .padding(Spacing.s)
       .background(
         Color.secondary.opacity(episode.isPlayable ? 0.10 : 0.05),

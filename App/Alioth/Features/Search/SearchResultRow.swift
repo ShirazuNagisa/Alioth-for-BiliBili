@@ -7,30 +7,22 @@ import SwiftUI
 /// 这样 `#Preview` 不需要注册 `Route` 目的地。
 struct SearchVideoRow: View {
   let card: VideoCardModel
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   var body: some View {
-    HStack(alignment: .top, spacing: Spacing.m) {
-      thumbnail
-      VStack(alignment: .leading, spacing: Spacing.xs) {
-        Text(verbatim: card.title)
-          .font(.subheadline.weight(.medium))
-          .foregroundStyle(Color.primary)
-          .lineLimit(2)
-          .multilineTextAlignment(.leading)
-        if !card.authorName.isEmpty {
-          Text(verbatim: card.authorName)
-            .font(.caption)
-            .foregroundStyle(Color.secondary)
-            .lineLimit(1)
+    Group {
+      if dynamicTypeSize.isAccessibilitySize {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+          thumbnail
+          info
         }
-        if let stats = statsText {
-          Text(verbatim: stats)
-            .font(.caption)
-            .foregroundStyle(Color.secondary)
-            .lineLimit(1)
+      } else {
+        HStack(alignment: .top, spacing: Spacing.m) {
+          thumbnail
+          info
+          Spacer(minLength: 0)
         }
       }
-      Spacer(minLength: 0)
     }
     .padding(.vertical, Spacing.s)
     .contentShape(Rectangle())
@@ -38,9 +30,33 @@ struct SearchVideoRow: View {
     .accessibilityLabel(Text(verbatim: accessibilityText))
   }
 
+  private var info: some View {
+    VStack(alignment: .leading, spacing: Spacing.xs) {
+      Text(verbatim: card.title)
+        .font(.subheadline.weight(.medium))
+        .foregroundStyle(Color.primary)
+        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
+        .multilineTextAlignment(.leading)
+      if !card.authorName.isEmpty {
+        Text(verbatim: card.authorName)
+          .font(.caption)
+          .foregroundStyle(Color.secondary)
+          .lineLimit(1)
+      }
+      if let stats = statsText {
+        Text(verbatim: stats)
+          .font(.caption)
+          .foregroundStyle(Color.secondary)
+          .lineLimit(1)
+      }
+    }
+  }
+
   private var thumbnail: some View {
     ArtworkImage(url: card.coverURL)
-      .frame(width: 120, height: 120 / Sizing.coverAspectRatio)
+      .frame(
+        width: dynamicTypeSize.isAccessibilitySize ? 160 : 120,
+        height: (dynamicTypeSize.isAccessibilitySize ? 160 : 120) / Sizing.coverAspectRatio)
       .clipShape(.rect(cornerRadius: CornerRadius.control, style: .continuous))
       .overlay(alignment: .bottomTrailing) {
         if let duration = DurationFormatter.string(from: card.duration) {
@@ -119,35 +135,49 @@ struct SearchPersonRow: View {
 /// 番剧 / 影视 / 直播 / 专栏 / 外链的行式结果。
 struct SearchLinkRow: View {
   let link: SearchLinkModel
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   var body: some View {
-    HStack(alignment: .top, spacing: Spacing.m) {
-      cover
-      VStack(alignment: .leading, spacing: Spacing.xs) {
-        HStack(spacing: Spacing.s) {
-          Text(verbatim: link.title)
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(Color.primary)
-            .lineLimit(2)
-            .multilineTextAlignment(.leading)
-          if isLive {
-            Badge(
-              String(localized: "直播"),
-              systemImage: "dot.radiowaves.left.and.right", style: .accent)
-          }
+    Group {
+      if dynamicTypeSize.isAccessibilitySize {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+          cover
+          info
         }
-        if !link.description.isEmpty {
-          Text(verbatim: link.description)
-            .font(.caption)
-            .foregroundStyle(Color.secondary)
-            .lineLimit(2)
+      } else {
+        HStack(alignment: .top, spacing: Spacing.m) {
+          cover
+          info
+          Spacer(minLength: 0)
         }
       }
-      Spacer(minLength: 0)
     }
     .padding(.vertical, Spacing.s)
     .contentShape(Rectangle())
     .accessibilityElement(children: .combine)
+  }
+
+  private var info: some View {
+    VStack(alignment: .leading, spacing: Spacing.xs) {
+      HStack(spacing: Spacing.s) {
+        Text(verbatim: link.title)
+          .font(.subheadline.weight(.medium))
+          .foregroundStyle(Color.primary)
+          .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
+          .multilineTextAlignment(.leading)
+        if isLive {
+          Badge(
+            String(localized: "直播"),
+            systemImage: "dot.radiowaves.left.and.right", style: .accent)
+        }
+      }
+      if !link.description.isEmpty {
+        Text(verbatim: link.description)
+          .font(.caption)
+          .foregroundStyle(Color.secondary)
+          .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
+      }
+    }
   }
 
   private var isLive: Bool {
@@ -158,13 +188,17 @@ struct SearchLinkRow: View {
   @ViewBuilder private var cover: some View {
     if let url = link.coverURL {
       ArtworkImage(url: url)
-        .frame(width: 96, height: 96 / Sizing.coverAspectRatio)
+        .frame(
+          width: dynamicTypeSize.isAccessibilitySize ? 140 : 96,
+          height: (dynamicTypeSize.isAccessibilitySize ? 140 : 96) / Sizing.coverAspectRatio)
         .clipShape(.rect(cornerRadius: CornerRadius.control, style: .continuous))
     } else {
       Image(systemName: symbol)
         .font(.title3)
         .foregroundStyle(Color.secondary)
-        .frame(width: 96, height: 96 / Sizing.coverAspectRatio)
+        .frame(
+          width: dynamicTypeSize.isAccessibilitySize ? 140 : 96,
+          height: (dynamicTypeSize.isAccessibilitySize ? 140 : 96) / Sizing.coverAspectRatio)
         .background(
           Color.secondary.opacity(0.12),
           in: .rect(cornerRadius: CornerRadius.control, style: .continuous))

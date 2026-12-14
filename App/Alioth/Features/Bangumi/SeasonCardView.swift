@@ -100,6 +100,8 @@ struct SeasonRail: View {
   let hasLoaded: Bool
   let onRetry: () -> Void
 
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
   init(
     items: [SeasonCardModel],
     isLoading: Bool,
@@ -141,7 +143,8 @@ struct SeasonRail: View {
       LazyHStack(alignment: .top, spacing: Spacing.m) {
         ForEach(items) { item in
           NavigationLink(value: Route.season(id: item.id)) {
-            SeasonPosterCard(model: item)
+            SeasonPosterCard(
+              model: item, width: dynamicTypeSize.isAccessibilitySize ? 220 : 132)
           }
           .buttonStyle(.plain)
         }

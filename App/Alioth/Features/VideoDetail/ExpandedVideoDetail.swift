@@ -68,6 +68,8 @@ struct ExpandedVideoDetail: View {
         }
       }
     }
+    .accessibilityAddTraits(.isModal)
+    .accessibilityAction(.escape) { collapse() }
     .onAppear {
       withAnimation(reduceMotion ? nil : Motion.emphasized) {
         progress = 1
