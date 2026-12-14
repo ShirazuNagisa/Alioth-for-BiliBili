@@ -19,4 +19,27 @@ public enum Route: Hashable, Sendable {
   case video(bvid: String, cid: Int64?)
   /// UP 主空间。
   case creator(mid: Int64)
+  /// 媒体库的列表页（收藏 / 历史 / 稍后再看 / 订阅 / 关注）。
+  case library(section: LibrarySection)
+  /// 收藏夹内页。
+  case folder(id: Int64)
+  /// 番剧 / 影视详情。
+  case season(id: Int64)
+  /// 直播直播间。
+  case live(roomID: Int64)
+  /// 分区榜单（按 `rid` 取 `/x/web-interface/ranking/v2`）。
+  case partition(rid: Int64, title: String)
+  /// 番剧 / 影视分类索引。
+  case bangumi(category: Int)
+}
+
+/// 媒体库入口。与内核 `MineSection` 的四个入口对齐，并额外提供「关注」。
+public enum LibrarySection: String, CaseIterable, Identifiable, Sendable {
+  case favorite
+  case history
+  case later
+  case subscribed
+  case following
+
+  public var id: Self { self }
 }

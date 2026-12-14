@@ -21,6 +21,8 @@ final class PlaybackSession {
   /// 全 App 唯一的播放服务。弹幕层通过 `as? PlaybackServiceAdapter` 取内核模型。
   let service: any PlaybackService
   private(set) var request: PlaybackRequest?
+  /// 番剧 / 影视选集；与 `request` 互斥。选集的 mini player 暂不挂载。
+  private(set) var episode: PlaybackEpisode?
   private(set) var state = PlaybackState()
   /// 详情页是否真正在屏幕上（全屏宿主不算）。
   private(set) var isDetailVisible = false
@@ -48,10 +50,16 @@ final class PlaybackSession {
 
   // MARK: - 派生状态
 
-  var isActive: Bool { request != nil }
+  var isActive: Bool { request != nil || episode != nil }
+
+  /// 锁屏 / mini player 的展示信息。
+  var mediaTitle: String { request?.title ?? episode?.title ?? "" }
+  var mediaAuthor: String? { request?.author ?? episode?.seasonTitle }
+  var mediaCoverURL: URL? { request?.coverURL ?? episode?.coverURL }
 
   /// mini player 是否应该挂在标签栏上。
   /// 详情展开时它仍然存在（只用于测量 frame / 承接 drawable），只是视觉上隐藏。
+  /// 番剧选集暂不挂 mini player（收起/返回时直接停止）。
   var isMiniPlayerMounted: Bool { request != nil && miniPlayerEnabled }
 
   /// 详情收起时播放器缩向哪里：开启迷你播放器 → mini player；关闭 → 进入位置。
@@ -76,13 +84,33 @@ final class PlaybackSession {
     let isNewVideo = self.request?.bvid != request.bvid || self.request?.cid != request.cid
     if let tab, isNewVideo || originTab == nil { originTab = tab }
     if self.request == request, state.isReady { return }
-    if isNewVideo { state = PlaybackState() }
+    if isNewVideo || episode != nil { state = PlaybackState() }
+    self.episode = nil
     self.request = request
     observe()
     await service.load(request)
   }
 
+  /// 播放一集番剧 / 影视。与视频请求互斥，走 `EpisodePlaybackService`。
+  func loadEpisode(_ episode: PlaybackEpisode, from tab: RootTab?) async {
+    if let tab { originTab = tab }
+    request = nil
+    self.episode = episode
+    state = PlaybackState()
+    observe()
+    guard let service = service as? EpisodePlaybackService else {
+      state.errorMessage = "当前播放服务不支持番剧选集"
+      return
+    }
+    await service.loadEpisode(episode)
+  }
+
   func reload() async {
+    if let episode, let service = service as? EpisodePlaybackService {
+      observe()
+      await service.loadEpisode(episode)
+      return
+    }
     guard let request else { return }
     observe()
     await service.load(request)
@@ -96,6 +124,7 @@ final class PlaybackSession {
     service.leavePage()
     state = PlaybackState()
     request = nil
+    episode = nil
     isDetailVisible = false
     isFullscreen = false
     isDetailExpanded = false

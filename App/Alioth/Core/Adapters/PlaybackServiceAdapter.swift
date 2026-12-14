@@ -12,7 +12,7 @@ import UIKit
 /// - 画中画按引擎分流（mpv 走内核 `MPVPiPSession`，AVPlayer 自建控制器）；
 /// - 内核没有 `deinit` 清理，离开页面必须显式 `stop()`。
 @MainActor
-final class PlaybackServiceAdapter: PlaybackService {
+final class PlaybackServiceAdapter: PlaybackService, EpisodePlaybackService {
   /// 内核模型。整个适配器只包这一层，App 层不直接碰内核播放类型。
   let model = PlayerModel()
 
@@ -58,6 +58,18 @@ final class PlaybackServiceAdapter: PlaybackService {
       start: start,
       mediaTitle: SystemMediaTitle(
         title: request.title, artist: request.author, cover: request.coverURL)
+    )
+  }
+
+  /// 番剧 / 影视选集：走内核 `PlayerModel.loadEpisode`，由它处理取流、
+  /// `.role(.video)` 身份、字幕、弹幕与历史记录。
+  func loadEpisode(_ episode: PlaybackEpisode) async {
+    await model.loadEpisode(
+      episode.episode,
+      course: false,
+      playNow: true,
+      seasonType: episode.seasonType,
+      seasonID: episode.seasonID
     )
   }
 

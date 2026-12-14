@@ -56,6 +56,50 @@
         }
       }
     },
+    "10–30 分钟": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "10–30 min"
+          }
+        }
+      }
+    },
+    "30–60 分钟": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "30–60 min"
+          }
+        }
+      }
+    },
+    "<10 分钟": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "<10 min"
+          }
+        }
+      }
+    },
+    ">60 分钟": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": ">60 min"
+          }
+        }
+      }
+    },
     "UP 主空间": {
       "comment": "占位页标题：UP 主空间（Route.creator）",
       "localizations": {
@@ -63,6 +107,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Creator Space"
+          }
+        }
+      }
+    },
+    "不可用": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unavailable"
           }
         }
       }
@@ -85,6 +140,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Opacity"
+          }
+        }
+      }
+    },
+    "专栏": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Articles"
           }
         }
       }
@@ -133,6 +199,39 @@
         }
       }
     },
+    "从历史中移除": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Remove from History"
+          }
+        }
+      }
+    },
+    "会员专享": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Premium"
+          }
+        }
+      }
+    },
+    "作品暂不可用": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "This title is unavailable"
+          }
+        }
+      }
+    },
     "使用哔哩哔哩手机客户端扫描二维码。": {
       "comment": "登录页说明",
       "localizations": {
@@ -177,6 +276,61 @@
         }
       }
     },
+    "全站排行": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Site Ranking"
+          }
+        }
+      }
+    },
+    "全站热门稿件": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trending videos across Bilibili"
+          }
+        }
+      }
+    },
+    "全部": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "全部分区": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "All Partitions"
+          }
+        }
+      }
+    },
+    "全部时长": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Any Duration"
+          }
+        }
+      }
+    },
     "关于": {
       "comment": "账号面板占位行",
       "localizations": {
@@ -195,6 +349,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Follow"
+          }
+        }
+      }
+    },
+    "关注的 UP 主": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Creators you follow"
           }
         }
       }
@@ -309,6 +474,28 @@
         }
       }
     },
+    "创建或收藏视频后会显示在这里。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Create or save videos to see them here."
+          }
+        }
+      }
+    },
+    "剧集": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Series"
+          }
+        }
+      }
+    },
     "动态": {
       "comment": "根标签标题",
       "localizations": {
@@ -338,6 +525,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Coming soon"
+          }
+        }
+      }
+    },
+    "去网页验证": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verify on the Web"
           }
         }
       }
@@ -419,6 +617,17 @@
         }
       }
     },
+    "取消追番": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unfollow"
+          }
+        }
+      }
+    },
     "合并重复弹幕": {
       "comment": "弹幕设置：合并重复内容",
       "localizations": {
@@ -452,6 +661,50 @@
         }
       }
     },
+    "国创": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chinese Animation"
+          }
+        }
+      }
+    },
+    "图片": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "图片缓存已清除": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Image cache cleared"
+          }
+        }
+      }
+    },
+    "在视频页关注 UP 主后会显示在这里。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Creators you follow from a video will appear here."
+          }
+        }
+      }
+    },
     "大": {
       "comment": "发送弹幕：大字号",
       "localizations": {
@@ -470,6 +723,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Large"
+          }
+        }
+      }
+    },
+    "失败": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Failed"
           }
         }
       }
@@ -507,6 +771,17 @@
         }
       }
     },
+    "媒体库内容来自当前登录账号。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Library content comes from the signed-in account."
+          }
+        }
+      }
+    },
     "字号": {
       "comment": "发送弹幕：字号选择",
       "localizations": {
@@ -514,6 +789,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Size"
+          }
+        }
+      }
+    },
+    "存储": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Storage"
           }
         }
       }
@@ -562,6 +848,28 @@
         }
       }
     },
+    "已失效": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unavailable"
+          }
+        }
+      }
+    },
+    "已完结": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Completed"
+          }
+        }
+      }
+    },
     "已扫码，请在手机上确认": {
       "comment": "扫码状态",
       "localizations": {
@@ -606,6 +914,28 @@
         }
       }
     },
+    "已看完": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Watched"
+          }
+        }
+      }
+    },
+    "已追番": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Following"
+          }
+        }
+      }
+    },
     "已选中": {
       "comment": "详情页：操作栏与分 P 的选中态",
       "localizations": {
@@ -639,6 +969,17 @@
         }
       }
     },
+    "开发构建": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Development Build"
+          }
+        }
+      }
+    },
     "开启后，退出播放页会继续播放并收进底部迷你播放器；关闭后，退出时收回到进入位置并停止播放。": {
       "comment": "设置页：迷你播放器开关说明",
       "localizations": {
@@ -646,6 +987,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "When on, leaving a video keeps playing and collapses into the mini player. When off, the video collapses back to where it was opened and stops playing."
+          }
+        }
+      }
+    },
+    "弹幕": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comments"
           }
         }
       }
@@ -683,6 +1035,17 @@
         }
       }
     },
+    "影视": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Movies & TV"
+          }
+        }
+      }
+    },
     "快": {
       "comment": "速度档位：快",
       "localizations": {
@@ -716,6 +1079,50 @@
         }
       }
     },
+    "我的收藏": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Favorites"
+          }
+        }
+      }
+    },
+    "我的订阅": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Subscriptions"
+          }
+        }
+      }
+    },
+    "房间号无效": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Invalid room ID"
+          }
+        }
+      }
+    },
+    "所有内容版权归哔哩哔哩及原作者所有。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "All content is copyright Bilibili and the original creators."
+          }
+        }
+      }
+    },
     "打开视频详情": {
       "comment": "mini player：点信息区回详情",
       "localizations": {
@@ -734,6 +1141,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Sign In with QR Code"
+          }
+        }
+      }
+    },
+    "把想看的视频加入稍后再看后会显示在这里。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Videos you add to Watch Later will appear here."
           }
         }
       }
@@ -771,6 +1189,17 @@
         }
       }
     },
+    "按分区浏览排行榜": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Browse rankings by partition"
+          }
+        }
+      }
+    },
     "排序": {
       "comment": "评论排序菜单的无障碍标签",
       "localizations": {
@@ -793,6 +1222,17 @@
         }
       }
     },
+    "推荐搜索": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Suggested Search"
+          }
+        }
+      }
+    },
     "搜索": {
       "comment": "根标签标题（独立搜索标签）",
       "localizations": {
@@ -800,6 +1240,50 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Search"
+          }
+        }
+      }
+    },
+    "搜索历史": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Search History"
+          }
+        }
+      }
+    },
+    "搜索失败": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Search Failed"
+          }
+        }
+      }
+    },
+    "搜索视频、UP 主、番剧…": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Search videos, creators, anime…"
+          }
+        }
+      }
+    },
+    "搜索需要验证": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verification Required"
           }
         }
       }
@@ -837,6 +1321,39 @@
         }
       }
     },
+    "收藏夹是空的": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "This folder is empty"
+          }
+        }
+      }
+    },
+    "收藏的他人收藏夹与合集": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Folders and collections you saved from others"
+          }
+        }
+      }
+    },
+    "收藏视频后会显示在这里。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Videos you save will appear here."
+          }
+        }
+      }
+    },
     "收起": {
       "comment": "详情页：收起简介",
       "localizations": {
@@ -855,6 +1372,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Collapse"
+          }
+        }
+      }
+    },
+    "无法保存搜索历史": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn't Save Search History"
           }
         }
       }
@@ -881,6 +1409,39 @@
         }
       }
     },
+    "无法加载排行": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn't Load Ranking"
+          }
+        }
+      }
+    },
+    "无法加载直播": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn't Load Live"
+          }
+        }
+      }
+    },
+    "无法加载索引": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn't Load Index"
+          }
+        }
+      }
+    },
     "无法加载视频": {
       "comment": "详情页：详情加载失败",
       "localizations": {
@@ -899,6 +1460,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Couldn’t Load Comments"
+          }
+        }
+      }
+    },
+    "无法加载详情": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn't Load Details"
           }
         }
       }
@@ -947,6 +1519,17 @@
         }
       }
     },
+    "暂不支持": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Not supported yet"
+          }
+        }
+      }
+    },
     "暂停": {
       "comment": "mini player / 播放器",
       "localizations": {
@@ -969,6 +1552,17 @@
         }
       }
     },
+    "暂无动态": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No posts yet"
+          }
+        }
+      }
+    },
     "暂无可用视频源": {
       "comment": "详情页：没有可播放的 cid",
       "localizations": {
@@ -976,6 +1570,39 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "No Playable Video"
+          }
+        }
+      }
+    },
+    "暂无弹幕": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No chat messages yet"
+          }
+        }
+      }
+    },
+    "暂无排行数据": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No ranking data"
+          }
+        }
+      }
+    },
+    "暂无直播": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No live rooms"
           }
         }
       }
@@ -1002,6 +1629,17 @@
         }
       }
     },
+    "最多播放": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Most Viewed"
+          }
+        }
+      }
+    },
     "最新": {
       "comment": "评论排序",
       "localizations": {
@@ -1009,6 +1647,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Newest"
+          }
+        }
+      }
+    },
+    "最新发布": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Newest"
+          }
+        }
+      }
+    },
+    "最近观看的视频": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recently watched videos"
           }
         }
       }
@@ -1046,6 +1706,17 @@
         }
       }
     },
+    "未连接到弹幕服务器": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Not connected to chat server"
+          }
+        }
+      }
+    },
     "未选中": {
       "comment": "详情页：操作栏与分 P 的未选中态",
       "localizations": {
@@ -1053,6 +1724,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Not Selected"
+          }
+        }
+      }
+    },
+    "本集暂不可播放": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "This episode is unavailable"
           }
         }
       }
@@ -1112,6 +1794,61 @@
         }
       }
     },
+    "正在直播的房间": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Live rooms"
+          }
+        }
+      }
+    },
+    "正在连接直播": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connecting to live stream"
+          }
+        }
+      }
+    },
+    "正在连接直播…": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connecting to live stream…"
+          }
+        }
+      }
+    },
+    "正片": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Main Episodes"
+          }
+        }
+      }
+    },
+    "此集暂不可播放": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "This episode is unavailable"
+          }
+        }
+      }
+    },
     "每行一个关键词": {
       "comment": "弹幕设置：屏蔽词输入占位",
       "localizations": {
@@ -1141,6 +1878,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "No More Content"
+          }
+        }
+      }
+    },
+    "清空": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "清除图片缓存": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Clear Image Cache"
           }
         }
       }
@@ -1200,6 +1959,17 @@
         }
       }
     },
+    "热搜榜": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trending Searches"
+          }
+        }
+      }
+    },
     "热门": {
       "comment": "首页分段控件",
       "localizations": {
@@ -1207,6 +1977,50 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Popular"
+          }
+        }
+      }
+    },
+    "用户": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Users"
+          }
+        }
+      }
+    },
+    "电影": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Movies"
+          }
+        }
+      }
+    },
+    "番剧": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anime"
+          }
+        }
+      }
+    },
+    "番剧 / 影视分类": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anime & Movies Categories"
           }
         }
       }
@@ -1251,6 +2065,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Sign in to see activity and your library."
+          }
+        }
+      }
+    },
+    "登录后可追番": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sign in to follow"
           }
         }
       }
@@ -1310,6 +2135,28 @@
         }
       }
     },
+    "直播": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Live"
+          }
+        }
+      }
+    },
+    "直播间": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Live Room"
+          }
+        }
+      }
+    },
     "相关推荐": {
       "comment": "详情页：相关推荐标题",
       "localizations": {
@@ -1321,6 +2168,39 @@
         }
       }
     },
+    "看看大家正在播什么": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "See what everyone is streaming"
+          }
+        }
+      }
+    },
+    "看过的视频会显示在这里。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Videos you watch will appear here."
+          }
+        }
+      }
+    },
+    "稍后下拉刷新再试试。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pull to refresh and try again."
+          }
+        }
+      }
+    },
     "稍后再看": {
       "comment": "卡片长按菜单",
       "localizations": {
@@ -1328,6 +2208,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Watch Later"
+          }
+        }
+      }
+    },
+    "稍后再看是空的": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Watch Later is empty"
           }
         }
       }
@@ -1376,6 +2267,50 @@
         }
       }
     },
+    "纪录片": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Documentaries"
+          }
+        }
+      }
+    },
+    "综合": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "综合排序": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Best Match"
+          }
+        }
+      }
+    },
+    "综艺": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Variety"
+          }
+        }
+      }
+    },
     "缺少稿件编号": {
       "comment": "详情页：无法建立评论模型",
       "localizations": {
@@ -1383,6 +2318,39 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Missing archive ID"
+          }
+        }
+      }
+    },
+    "自己创建的收藏夹与合集": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Folders and collections you created"
+          }
+        }
+      }
+    },
+    "观看记录": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "视频": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Videos"
           }
         }
       }
@@ -1416,6 +2384,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "The video detail page will be completed in a later stage."
+          }
+        }
+      }
+    },
+    "订阅他人的收藏夹或合集后会显示在这里。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Folders or collections you subscribe to will appear here."
           }
         }
       }
@@ -1497,6 +2476,39 @@
         }
       }
     },
+    "账号已切换，请重新登录": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Account changed. Please sign in again."
+          }
+        }
+      }
+    },
+    "转发": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Repost"
+          }
+        }
+      }
+    },
+    "输入关键词搜索视频、UP 主、番剧与直播。": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Search videos, creators, anime, and live rooms."
+          }
+        }
+      }
+    },
     "输入弹幕内容": {
       "comment": "发送弹幕：输入占位",
       "localizations": {
@@ -1508,6 +2520,83 @@
         }
       }
     },
+    "还没有关注任何 UP 主": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "You aren't following any creators"
+          }
+        }
+      }
+    },
+    "还没有收藏夹": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No folders yet"
+          }
+        }
+      }
+    },
+    "还没有观看记录": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No watch history yet"
+          }
+        }
+      }
+    },
+    "还没有订阅": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No subscriptions yet"
+          }
+        }
+      }
+    },
+    "还没来得及看的视频": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Videos you haven't watched yet"
+          }
+        }
+      }
+    },
+    "连载与完结动画": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ongoing and completed anime"
+          }
+        }
+      }
+    },
+    "连载中": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ongoing"
+          }
+        }
+      }
+    },
     "迷你播放器": {
       "comment": "设置页：迷你播放器开关",
       "localizations": {
@@ -1515,6 +2604,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Mini Player"
+          }
+        }
+      }
+    },
+    "追番": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Follow"
+          }
+        }
+      }
+    },
+    "退出全屏": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Exit Full Screen"
           }
         }
       }
@@ -1541,6 +2652,28 @@
         }
       }
     },
+    "选集": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Episodes"
+          }
+        }
+      }
+    },
+    "选集播放": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Episode Playback"
+          }
+        }
+      }
+    },
     "速度": {
       "comment": "弹幕设置：分组标题",
       "localizations": {
@@ -1559,6 +2692,17 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Slower speeds keep each danmaku on screen longer."
+          }
+        }
+      }
+    },
+    "醒目留言": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Super Chat"
           }
         }
       }
@@ -1585,6 +2729,17 @@
         }
       }
     },
+    "重新连接": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reconnect"
+          }
+        }
+      }
+    },
     "重试": {
       "comment": "重试按钮",
       "localizations": {
@@ -1592,6 +2747,28 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Retry"
+          }
+        }
+      }
+    },
+    "重连": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reconnect"
+          }
+        }
+      }
+    },
+    "非官方第三方客户端": {
+      "comment": "阶段 4/5 UI",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unofficial third-party client"
           }
         }
       }

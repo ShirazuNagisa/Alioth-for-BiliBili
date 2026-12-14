@@ -39,11 +39,13 @@ final class VideoPlayerViewModel {
   /// 承载面要用同一个服务实例创建宿主（内联、全屏、mini player 靠 slot 交接 drawable）。
   let service: any PlaybackService
   /// 弹幕设置（`dm.*` / `video.danmaku.enabled`）。整场播放共享一份，设置页与叠加层都读写它。
-  let danmakuPreferences = DanmakuPreferences()
+  let danmakuPreferences = DanmakuPreferences.shared
 
   private(set) var state = PlaybackState()
   /// 当前播放请求，错误态的「重试」用它重放。
   private(set) var request: PlaybackRequest?
+  /// 当前番剧选集；与 `request` 互斥。
+  private(set) var episode: PlaybackEpisode?
   /// 拖动进度条 / 手势 seek 期间显示的位置；nil 表示跟随后台进度。
   var scrubbing: TimeInterval?
   /// 控制层显隐。
@@ -90,14 +92,24 @@ final class VideoPlayerViewModel {
       return
     }
     self.request = request
+    self.episode = nil
     observe()
     await session.load(request, from: tab)
     revealControls()
   }
 
+  /// 番剧 / 影视选集：走同一份会话与播放器，播放页无需另建承载面。
+  func loadEpisode(_ episode: PlaybackEpisode, from tab: RootTab?) async {
+    self.request = nil
+    self.episode = episode
+    observe()
+    await session.loadEpisode(episode, from: tab)
+    revealControls()
+  }
+
   /// 错误态重试：按原请求重新加载。
   func reload() async {
-    guard let request else { return }
+    guard request != nil || episode != nil else { return }
     observe()
     await session.reload()
     revealControls()

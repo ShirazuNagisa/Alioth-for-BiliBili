@@ -198,13 +198,8 @@ struct HomeView: View {
 
   // MARK: - 路由
 
-  @ViewBuilder private func destination(for route: Route) -> some View {
-    switch route {
-    case .video(let bvid, let cid):
-      VideoDetailView(bvid: bvid, cid: cid)
-    case .creator(let mid):
-      CreatorPlaceholderView(mid: mid)
-    }
+  private func destination(for route: Route) -> some View {
+    RouteDestinationView(route: route)
   }
 
   // MARK: - 绑定

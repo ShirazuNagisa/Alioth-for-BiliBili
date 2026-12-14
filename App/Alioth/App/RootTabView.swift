@@ -49,7 +49,7 @@ struct RootTabView: View {
 
       Tab("分区", systemImage: "square.grid.2x2", value: RootTab.browse) {
         TabStack(path: $browsePath) {
-          PlaceholderTabView(title: "分区", systemImage: "square.grid.2x2")
+          BrowseView()
         }
       }
 
@@ -62,7 +62,7 @@ struct RootTabView: View {
       // iOS 26 的独立搜索标签：`role:` 用非可选 `Value` 的重载（value: RootTab.search）。
       Tab("搜索", systemImage: "magnifyingglass", value: RootTab.search, role: .search) {
         TabStack(path: $searchPath) {
-          PlaceholderTabView(title: "搜索", systemImage: "magnifyingglass")
+          SearchView()
         }
       }
     }

@@ -37,10 +37,10 @@ struct MiniPlayerView: View {
       HStack(spacing: Spacing.m) {
         video
         VStack(alignment: .leading, spacing: 1) {
-          Text(verbatim: session.request?.title ?? "")
+          Text(verbatim: session.mediaTitle)
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
-          if let author = session.request?.author, !author.isEmpty {
+          if let author = session.mediaAuthor, !author.isEmpty {
             Text(verbatim: author)
               .font(.caption)
               .foregroundStyle(.secondary)
@@ -52,7 +52,7 @@ struct MiniPlayerView: View {
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(Text("正在播放：\(session.request?.title ?? "")"))
+    .accessibilityLabel(Text("正在播放：\(session.mediaTitle)"))
     .accessibilityHint(Text("打开视频详情"))
   }
 

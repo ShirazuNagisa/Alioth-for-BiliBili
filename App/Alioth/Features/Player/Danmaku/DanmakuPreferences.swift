@@ -8,6 +8,9 @@ import Observation
 @MainActor
 @Observable
 final class DanmakuPreferences {
+  /// 全局共享：播放器与设置页读写同一份值，改完立即影响正在播放的叠加层。
+  static let shared = DanmakuPreferences()
+
   enum Key {
     static let enabled = "video.danmaku.enabled"
     static let opacity = "dm.opacity"
